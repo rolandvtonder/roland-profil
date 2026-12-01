@@ -28,7 +28,7 @@ const BAR_H = 38
 const WIN_X = 60
 const WIN_Y = BAR_Y + BAR_H
 const WIN_W = 960
-const WIN_H = 560
+const WIN_H = 496
 
 const FPS = 30
 const HOLD = 1
@@ -37,6 +37,14 @@ const DUR = HOLD * 2 + SCROLL // 11s of motion...
 const TOTAL = 12 // ...and a beat on the end
 
 const SITE = { image: 'public/work/karam-motors.webp', domain: 'karammotors.co.za' }
+
+// Two headlines over one layout. The bakkie line and the free-preview offer
+// are the same argument -- you would not buy unseen, so I will show you first
+// -- which is why that variant reads as one thought rather than two.
+const variants = [
+  { slug: 'package', h1: 'A website that<br>brings you<br><em>more calls.</em>' },
+  { slug: 'package-bakkie', h1: "You wouldn't buy<br>a bakkie without<br><em>driving it.</em>" },
+]
 
 const C = {
   page: '#060A14',
@@ -66,7 +74,7 @@ const logo = `<svg width="40" height="40" viewBox="6.2 6 21 21" fill="none" xmln
 </svg>`
 const star = `<svg width="22" height="22" viewBox="0 0 24 24" fill="${C.star}"><path d="M12 2l2.9 6.3 6.8.8-5 4.7 1.3 6.8L12 17.3 5.9 20.6l1.4-6.8-5-4.7 6.8-.8z"/></svg>`
 
-function html({ hole, shotUri }) {
+function html({ hole, shotUri, h1 }) {
   return `<!doctype html>
 <html><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,7 +92,8 @@ function html({ hole, shotUri }) {
     position: absolute; top: -260px; right: -200px; width: 900px; height: 900px; border-radius: 50%;
     background: radial-gradient(circle, rgba(61,126,255,${hole ? 0 : 0.3}) 0%, rgba(61,126,255,${hole ? 0 : 0.1}) 44%, transparent 70%);
   }
-  .row { position: absolute; left: ${PAD}px; right: ${PAD}px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .row { position: absolute; left: ${PAD}px; right: ${PAD}px; display: flex; align-items: center; gap: 22px; }
+  .row .rating { margin-left: auto; }
   .brand { display: flex; align-items: center; gap: 12px; }
   .brand .name { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; color: ${C.ink}; }
   .wa { font-size: 23px; font-weight: 700; color: ${C.accentSoft}; white-space: nowrap; }
@@ -116,33 +125,43 @@ function html({ hole, shotUri }) {
   .list div { display: flex; align-items: flex-start; gap: 10px; font-size: 23px; font-weight: 500; line-height: 1.3; color: ${C.inkMuted}; }
   .list span { flex: none; margin-top: 3px; color: ${C.accentBright}; font-weight: 800; }
 
-  .foot {
-    position: absolute; left: ${PAD}px; right: ${PAD}px; bottom: ${PAD}px; padding-top: 24px;
-    border-top: 1px solid ${C.lineStrong}; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  /* A filled band, not grey text. This is the offer -- it was the quietest
+     thing on the ad and it is the reason anybody would message him. */
+  .offer {
+    position: absolute; left: ${PAD}px; right: ${PAD}px; bottom: ${PAD}px;
+    padding: 26px 32px; border-radius: 20px;
+    background: #2A62F4; box-shadow: 0 20px 55px rgba(42,98,244,0.4);
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
   }
-  .foot .big { font-size: 29px; font-weight: 800; color: ${C.ink}; }
-  .foot .small { margin-top: 5px; font-size: 22px; font-weight: 500; color: ${C.inkSubtle}; }
-  .rating { flex: none; display: flex; align-items: center; gap: 8px; font-size: 21px; font-weight: 600; color: ${C.ink}; }
+  .offer .big { font-size: 33px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; }
+  .offer .small { margin-top: 6px; font-size: 22px; font-weight: 500; color: rgba(255,255,255,0.82); }
+  .offer .free {
+    flex: none; padding: 12px 20px; border-radius: 999px; background: #FFFFFF;
+    font-size: 25px; font-weight: 800; letter-spacing: 0.02em; color: #2A62F4;
+  }
+  h1 em { font-style: normal; color: ${C.accentSoft}; }
+  .rating { display: flex; align-items: center; gap: 7px; font-size: 21px; font-weight: 700; color: ${C.ink}; }
 </style></head>
 <body>
   <div class="bg"></div><div class="glow"></div>
   <div class="row" style="top:${PAD}px">
     <div class="brand">${logo}<span class="name">Roland Web Design</span></div>
+    <span class="rating">${star} 5.0 on Google</span>
     <span class="wa">WhatsApp 064 070 3335</span>
   </div>
   <div class="head">
-    <h1>A website that<br>brings you<br><span style="color:${C.accentSoft}">more calls.</span></h1>
+    <h1>${h1}</h1>
     <div class="price"><div class="from">FROM</div><div class="amt">R3 500</div></div>
   </div>
   <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">${SITE.domain}</span></div>
   <div class="win">${hole ? '' : `<img src="${shotUri}" alt="">`}</div>
   <div class="list">${includes.map((i) => `<div><span>&check;</span>${i}</div>`).join('')}</div>
-  <div class="foot">
+  <div class="offer">
     <div>
-      <div class="big">I design your homepage first. Free.</div>
-      <div class="small">You see it before you pay anything.</div>
+      <div class="big">I'll design your homepage first</div>
+      <div class="small">You see it before you pay anything</div>
     </div>
-    <span class="rating">${star} 5.0</span>
+    <span class="free">FREE</span>
   </div>
 </body></html>`
 }
@@ -166,41 +185,47 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new'
 const page = await browser.newPage()
 await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 })
 
-for (const hole of [true, false]) {
-  await page.setContent(html({ hole, shotUri }), { waitUntil: 'load', timeout: 60000 })
-  await page.evaluate(() => document.fonts.ready)
-  if (!(await page.evaluate(() => document.fonts.check('800 62px "Plus Jakarta Sans"'))))
-    throw new Error('Plus Jakarta Sans did not load')
-  const name = hole ? 'package-video-surround.png' : 'package-video-still.png'
-  await writeFile(path.join(outDir, name), await page.screenshot({ type: 'png', omitBackground: hole }))
-  console.log(`  ${name}`)
+for (const variant of variants) {
+  for (const hole of [true, false]) {
+    await page.setContent(html({ hole, shotUri, h1: variant.h1 }), { waitUntil: 'load', timeout: 60000 })
+    await page.evaluate(() => document.fonts.ready)
+    if (!(await page.evaluate(() => document.fonts.check('800 62px "Plus Jakarta Sans"'))))
+      throw new Error('Plus Jakarta Sans did not load')
+    // The still is the static ad: one layout, two outputs, so the two cannot
+    // drift the way a second copy of a template always does.
+    const name = hole ? `${variant.slug}-surround.png` : `${variant.slug}-still.png`
+    await writeFile(path.join(outDir, name), await page.screenshot({ type: 'png', omitBackground: hole }))
+    console.log(`  ${name}`)
+  }
 }
 await browser.close()
 
-const surround = path.join(outDir, 'package-video-surround.png')
-const out = path.join(outDir, 'package-video.mp4')
 const pan = `(ih-${WIN_H})*clip((t-${HOLD})/${SCROLL},0,1)`
 
-await run([
-  '-y',
-  '-loop', '1', '-i', path.join(root, SITE.image),
-  '-loop', '1', '-i', surround,
-  '-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100',
-  '-filter_complex',
-  [
-    `color=c=0x060A14:s=${W}x${H}:r=${FPS}:d=${TOTAL}[bg]`,
-    `[0:v]scale=${WIN_W}:-2,crop=${WIN_W}:${WIN_H}:0:'${pan}'[pan]`,
-    `[bg][pan]overlay=${WIN_X}:${WIN_Y}[base]`,
-    `[base][1:v]overlay=0:0,format=yuv420p[v]`,
-  ].join(';'),
-  '-map', '[v]', '-map', '2:a',
-  '-t', String(TOTAL),
-  '-c:v', 'libx264', '-preset', 'medium', '-crf', '20',
-  '-r', String(FPS), '-pix_fmt', 'yuv420p',
-  '-c:a', 'aac', '-b:a', '128k', '-shortest',
-  '-movflags', '+faststart',
-  out,
-])
+for (const variant of variants) {
+  const surround = path.join(outDir, `${variant.slug}-surround.png`)
+  const out = path.join(outDir, `${variant.slug}-video.mp4`)
+  await run([
+    '-y',
+    '-loop', '1', '-i', path.join(root, SITE.image),
+    '-loop', '1', '-i', surround,
+    '-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100',
+    '-filter_complex',
+    [
+      `color=c=0x060A14:s=${W}x${H}:r=${FPS}:d=${TOTAL}[bg]`,
+      `[0:v]scale=${WIN_W}:-2,crop=${WIN_W}:${WIN_H}:0:'${pan}'[pan]`,
+      `[bg][pan]overlay=${WIN_X}:${WIN_Y}[base]`,
+      `[base][1:v]overlay=0:0,format=yuv420p[v]`,
+    ].join(';'),
+    '-map', '[v]', '-map', '2:a',
+    '-t', String(TOTAL),
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20',
+    '-r', String(FPS), '-pix_fmt', 'yuv420p',
+    '-c:a', 'aac', '-b:a', '128k', '-shortest',
+    '-movflags', '+faststart',
+    out,
+  ])
 
-const { size } = await stat(out)
-console.log(`  package-video.mp4  ${(size / 1024 / 1024).toFixed(1)} MB, ${TOTAL}s, ${W}x${H}`)
+  const { size } = await stat(out)
+  console.log(`  ${variant.slug}-video.mp4  ${(size / 1024 / 1024).toFixed(1)} MB, ${TOTAL}s, ${W}x${H}`)
+}
