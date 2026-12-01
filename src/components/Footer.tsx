@@ -119,8 +119,16 @@ export default function Footer() {
       </p>
 
       <div className="relative flex flex-col-reverse items-start justify-between gap-4 border-t border-line py-8 text-sm text-ink-subtle sm:flex-row sm:items-center">
-        <p>
-          © {year} {site.businessName}. All rights reserved.
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span>
+            © {year} {site.businessName}. All rights reserved.
+          </span>
+          <span aria-hidden="true" className="text-line-strong">
+            ·
+          </span>
+          <a href="/privacy/" className="no-underline transition-colors hover:text-ink">
+            Privacy
+          </a>
         </p>
         {/* #top is the homepage hero, so on every other page this scrolls itself. */}
         <a

@@ -632,6 +632,17 @@ export type SectionPage = {
 
 export const sectionPages: SectionPage[] = [
   {
+    slug: 'privacy',
+    title: 'Privacy Policy | Roland Web Design',
+    description:
+      'What Roland Web Design collects, why, and how to have it deleted. No cookies, no analytics, no tracking — only what you type into the contact form.',
+    eyebrow: 'Privacy',
+    heading: 'What I do',
+    headingAccent: 'with your information.',
+    intro:
+      'Short version: this site sets no cookies, runs no analytics and tracks nobody. The only information I hold is what you type into the contact form, and I will delete it the moment you ask.',
+  },
+  {
     slug: 'reviews',
     title: 'Client Reviews | Roland Web Design',
     description:

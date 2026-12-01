@@ -9,6 +9,7 @@ import Pricing from '../components/Pricing'
 import About from '../components/About'
 import Faq from '../components/Faq'
 import Contact from '../components/Contact'
+import Privacy from '../components/Privacy'
 import { sectionPages } from '../pages'
 
 /**
@@ -29,11 +30,13 @@ export default function SectionPageView({ slug }: { slug: string }) {
     about: <About heading={false} />,
     faq: <Faq variant="full" heading={false} />,
     contact: <Contact heading={false} />,
+    privacy: <Privacy />,
   }[slug]
 
   // The contact page ends on its own form, so a second call to action
-  // underneath would just be asking twice.
-  const showCta = slug !== 'contact'
+  // underneath would just be asking twice. The privacy page is a legal
+  // document -- selling at the bottom of it would undercut the point.
+  const showCta = slug !== 'contact' && slug !== 'privacy'
 
   return (
     <PageShell>
@@ -43,7 +46,7 @@ export default function SectionPageView({ slug }: { slug: string }) {
         heading={page.heading}
         headingAccent={page.headingAccent}
         intro={page.intro}
-        secondaryCta={slug === 'work' ? undefined : { label: 'See my recent work', href: '/work/' }}
+        secondaryCta={slug === 'work' || slug === 'privacy' ? undefined : { label: 'See my recent work', href: '/work/' }}
       />
       {body}
       {showCta && (

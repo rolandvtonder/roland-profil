@@ -57,6 +57,76 @@ export const socials: { label: 'Facebook' | 'Instagram' | 'LinkedIn'; href: stri
   { label: 'LinkedIn', href: '' },
 ]
 
+// Written to describe what this site actually does, not a downloaded template.
+// If anything here stops being true -- a tracking pixel, analytics, a mailing
+// list -- this page has to change in the same commit that adds it. A policy
+// that lags the tracking is the failure that matters under POPIA.
+export const privacyUpdated = '1 December 2026'
+
+export const privacySections: { title: string; body: string[] }[] = [
+  {
+    title: 'Who I am',
+    body: [
+      'Roland Web Design is a one-person business run by Roland van Tonder from Alberton, Johannesburg. I am the person responsible for any information this site collects, and the person you deal with about it.',
+      'Email roland@rolandwebdesign.co.za or WhatsApp +27 64 070 3335.',
+    ],
+  },
+  {
+    title: 'What this covers',
+    body: [
+      'This policy covers rolandwebdesign.co.za. It does not cover the websites I have built for clients, each of which is run by that business and has its own arrangements.',
+    ],
+  },
+  {
+    title: 'What I collect',
+    body: [
+      'Only what you type into one of two forms, and nothing else. There is no account to create, no login, and no mailing list.',
+      'The free preview request asks for your name, your business name and your email address, and optionally a phone number and your current website, along with whatever you write in the message.',
+      'The testimonial form asks for your name, your business, your role and your words, plus a tick to confirm you are happy for them to be published.',
+    ],
+  },
+  {
+    title: 'How the forms work',
+    body: [
+      'Both forms are delivered by Web3Forms, which passes the submission to my inbox and does not use it for anything else. My email is Google Workspace, so Google host the message once it arrives, as they would any email.',
+    ],
+  },
+  {
+    title: 'Why I keep it, and for how long',
+    body: [
+      'To reply to you and, if we work together, to do the work. That is the only reason.',
+      'Enquiries stay in my inbox while we are in contact and for a reasonable period afterwards, because people often come back months later. Ask me to delete yours and I will, without asking why.',
+      'A testimonial stays on the site until you tell me to take it down. Published quotes are shown word for word, exactly as submitted.',
+    ],
+  },
+  {
+    title: 'Who else sees it',
+    body: [
+      'Nobody. I do not sell, rent or share anything you send me. The only other parties involved are Web3Forms and Google, described above, and they act on my instructions rather than their own.',
+    ],
+  },
+  {
+    title: 'Cookies and tracking',
+    body: [
+      'This site sets no cookies of its own, runs no analytics and carries no advertising or tracking pixels. Nothing follows you around after you leave.',
+      'It is hosted on GitHub Pages. Like every web host, their servers keep ordinary request logs that include IP addresses, for security and reliability. I do not have access to those logs and do not use them.',
+    ],
+  },
+  {
+    title: 'Your rights',
+    body: [
+      'Under the Protection of Personal Information Act you may ask me what I hold about you, ask me to correct it, ask me to delete it, or object to my holding it at all. Email me and I will do it.',
+      'If you are unhappy with how I have handled your information, you can complain to the Information Regulator of South Africa.',
+    ],
+  },
+  {
+    title: 'Changes to this page',
+    body: [
+      'The date at the top is the last time anything here changed. If I ever add analytics or advertising tracking to this site, this page will say so before it goes live, not after.',
+    ],
+  },
+]
+
 // Root-absolute so they also work from /services/... and /work/... pages
 export const navLinks = [
   { label: 'Work', href: '/work/' },
