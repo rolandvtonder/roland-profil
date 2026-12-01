@@ -8,7 +8,7 @@
 //
 // Output: social-posts/ads/
 
-import { writeFile, mkdir } from 'node:fs/promises'
+import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import puppeteer from 'puppeteer-core'
@@ -18,6 +18,8 @@ const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 
 const C = {
   page: '#060A14',
+  surface2: '#111B31',
+  line: 'rgba(141, 181, 255, 0.12)',
   lineStrong: 'rgba(141, 181, 255, 0.26)',
   ink: '#F4F7FF',
   inkMuted: '#A9B4CC',
@@ -182,12 +184,82 @@ const hook = (h) => (height) => `
     <div class="cta">WhatsApp 064 070 3335</div>
   </div>`
 
+
+// ── The package ad ───────────────────────────────────────────────────────
+// Built after looking at what South African web design ads actually do: a
+// device showing a real site, a list of what you get, the price visible, and
+// a phone number you can read. The minimal poster版 has none of that, and in
+// this market an ad is expected to do the explaining.
+//
+// What it deliberately does NOT copy from those ads: clip art, five typefaces,
+// and a giant "EVERYTHING INCLUDED R3000" starburst. Two of his five reviews
+// already lead with how cheap he is, and that is the positioning to climb out
+// of, not lean into.
+const includes = [
+  'Designed around calls and WhatsApps',
+  'Works properly on every phone',
+  'Google Business Profile set up',
+  'Your domain connected and live',
+  'Search-ready from day one',
+  'Live in about two weeks',
+]
+
+const pkg = (shotUri) => (height) => `
+  <div style="position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px">
+    <div class="brand">${logo(40)}<span class="name" style="font-size:25px">Roland Web Design</span></div>
+    <span style="font-size:23px;font-weight:700;color:${C.accentSoft};white-space:nowrap">WhatsApp 064 070 3335</span>
+  </div>
+
+  <div style="position:relative;margin-top:${height > 1100 ? 40 : 28}px;display:flex;align-items:flex-end;justify-content:space-between;gap:26px">
+    <h1 style="font-size:${height > 1100 ? 62 : 54}px;font-weight:800;letter-spacing:-0.035em;line-height:1.06;color:${C.ink}">
+      A website that<br>brings you<br><span style="color:${C.accentSoft}">more calls.</span>
+    </h1>
+    <div style="flex:none;text-align:right">
+      <div style="font-size:19px;font-weight:600;color:${C.inkSubtle};letter-spacing:0.08em">FROM</div>
+      <div style="font-size:${height > 1100 ? 68 : 58}px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:${C.ink}">R3 500</div>
+    </div>
+  </div>
+
+  <div style="position:relative;margin-top:${height > 1100 ? 34 : 24}px;border:1px solid ${C.lineStrong};border-radius:16px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,0.5)">
+    <div style="height:38px;display:flex;align-items:center;gap:7px;padding:0 15px;background:${C.surface2};border-bottom:1px solid ${C.line}">
+      <span style="width:9px;height:9px;border-radius:50%;background:rgba(141,181,255,0.22)"></span>
+      <span style="width:9px;height:9px;border-radius:50%;background:rgba(141,181,255,0.22)"></span>
+      <span style="width:9px;height:9px;border-radius:50%;background:rgba(141,181,255,0.22)"></span>
+      <span style="margin-left:12px;font-size:16px;font-weight:500;color:${C.inkSubtle}">karammotors.co.za</span>
+    </div>
+    <img src="${shotUri}" style="display:block;width:100%;height:${height > 1100 ? 580 : 400}px;object-fit:cover;object-position:top center" alt="">
+  </div>
+
+  <div style="position:relative;margin-top:${height > 1100 ? 30 : 22}px;display:grid;grid-template-columns:1fr 1fr;gap:${height > 1100 ? 14 : 10}px 24px">
+    ${includes
+      .map(
+        (item) => `
+    <div style="display:flex;align-items:flex-start;gap:10px;font-size:${height > 1100 ? 23 : 20}px;font-weight:500;line-height:1.3;color:${C.inkMuted}">
+      <span style="flex:none;margin-top:3px;color:${C.accentBright};font-weight:800">&check;</span>${item}
+    </div>`,
+      )
+      .join('')}
+  </div>
+
+  <div style="position:relative;margin-top:auto;padding-top:${height > 1100 ? 28 : 20}px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid ${C.lineStrong}">
+    <div>
+      <div style="font-size:${height > 1100 ? 29 : 25}px;font-weight:800;color:${C.ink}">I design your homepage first. Free.</div>
+      <div style="margin-top:5px;font-size:${height > 1100 ? 22 : 19}px;font-weight:500;color:${C.inkSubtle}">You see it before you pay anything.</div>
+    </div>
+    <span style="flex:none;display:flex;align-items:center;gap:8px;font-size:21px;font-weight:600;color:${C.ink}">${star} 5.0</span>
+  </div>`
+
+const shot = await readFile(path.join(root, 'public/work/karam-motors.webp'))
+const shotUri = `data:image/webp;base64,${shot.toString('base64')}`
+
 const jobs = [
   { slug: 'offer-square', w: 1080, h: 1080, pad: 76, body: offer },
   { slug: 'offer-portrait', w: 1080, h: 1350, pad: 76, body: offer },
   { slug: 'price-square', w: 1080, h: 1080, pad: 76, body: price },
   { slug: 'price-portrait', w: 1080, h: 1350, pad: 76, body: price },
   { slug: 'reel-endcard', w: 1080, h: 1920, pad: 90, body: endcard },
+  { slug: 'package-portrait', w: 1080, h: 1350, pad: 60, body: pkg(shotUri) },
+  { slug: 'package-square', w: 1080, h: 1080, pad: 56, body: pkg(shotUri) },
   ...hooks.flatMap((h) => [
     { slug: `${h.slug}-portrait`, w: 1080, h: 1350, pad: 76, body: hook(h) },
     { slug: `${h.slug}-square`, w: 1080, h: 1080, pad: 76, body: hook(h) },
