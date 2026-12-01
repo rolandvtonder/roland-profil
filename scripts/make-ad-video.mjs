@@ -39,6 +39,11 @@ const SCROLL = 9
 const DUR = HOLD * 2 + SCROLL // 11s of motion...
 const TOTAL = 12 // ...and a beat on the end
 
+// PRICE DIVERGENCE, 2026-12-01. The ads say R5 000; content.ts still says
+// R3 500 and so do /pricing/, the FAQ and every CTA on the site. Roland chose
+// to move the ads first and the site later. Until the site catches up, anyone
+// who clicks through finds the lower number and can quote it back at him --
+// so this is a temporary state, not the arrangement.
 const SITES = {
   karam: { image: 'public/work/karam-motors.webp', domain: 'karammotors.co.za' },
   bokkoms: { image: 'public/work/bokkoms.webp', domain: 'stayatbokkomsinpaternoster.com' },
@@ -196,14 +201,14 @@ function html({ hole, shotUri, h1, layout, site }) {
     <div class="kicker">WEBSITE DESIGN &middot; ALBERTON</div>
     <h1>${h1}</h1>
     <p class="sub">So I build your whole website first, and you decide once you have seen it.</p>
-    <p class="where">Websites from R3 500 &middot; Alberton, Gauteng</p>
+    <p class="where">Websites from R5 000 &middot; Alberton, Gauteng</p>
   </div>
   <div class="phone"></div>
   <div class="screen">${hole ? '' : `<img src="${shotUri}" alt="">`}</div>`
       : `
   <div class="head">
     <div><div class="kicker">WEBSITE DESIGN &middot; ALBERTON</div><h1>${h1}</h1></div>
-    <div class="price"><div class="from">FROM</div><div class="amt">R3 500</div></div>
+    <div class="price"><div class="from">FROM</div><div class="amt">R5 000</div></div>
   </div>
   <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">${site.domain}</span></div>
   <div class="win">${hole ? '' : `<img src="${shotUri}" alt="">`}</div>

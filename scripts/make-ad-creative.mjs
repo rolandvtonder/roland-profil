@@ -95,8 +95,13 @@ const offer = (h) => `
 // ── Published prices ─────────────────────────────────────────────────────
 // The numbers are the creative. No competitor locally publishes theirs, and
 // a price people cannot afford filters them out before they waste his time.
+// PRICE DIVERGENCE, 2026-12-01. The ads say R5 000; content.ts still says
+// R3 500 and so do /pricing/, the FAQ and every CTA on the site. Roland chose
+// to move the ads first and the site later. Until the site catches up, anyone
+// who clicks through finds the lower number and can quote it back at him --
+// so this is a temporary state, not the arrangement.
 const rows = [
-  ['R3 500', 'One-page website'],
+  ['R5 000', 'One-page website'],
   ['R7 500', 'Business website'],
   ['R15 000', 'Online store'],
 ]
