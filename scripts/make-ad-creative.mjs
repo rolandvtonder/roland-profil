@@ -137,12 +137,61 @@ const endcard = () => `
     <div class="cta" style="margin-top:14px;font-size:32px;padding:26px 42px">rolandwebdesign.co.za</div>
   </div>`
 
+// ── Hooks ────────────────────────────────────────────────────────────────
+// An offer reads as selling and the eye slides off it. These are
+// observations instead: true, recognisable, and not usually said out loud.
+// Deliberately only two lines of type -- the elaboration belongs in the ad's
+// primary text, where it costs nothing, rather than on the image, where
+// heavy text overlay gets throttled on delivery.
+//
+// Built for Click to WhatsApp, which is why the call to action is a number
+// and not a domain. His whole sales process already runs on WhatsApp, and a
+// form is friction a dealership owner will not bother with at 8pm.
+const hooks = [
+  {
+    slug: 'hook-bakkie',
+    punch: "You wouldn't buy a bakkie<br>without driving it.",
+    turn: 'So why pay a deposit for a website you haven’t seen?',
+  },
+  {
+    slug: 'hook-apology',
+    punch: '“Sorry, the site’s<br>a bit old.”',
+    turn: 'If you have ever typed that before sending someone your link, that is the problem.',
+  },
+  {
+    slug: 'hook-filter',
+    punch: 'If your website works,<br>don’t message me.',
+    turn: 'If you are embarrassed to send the link, do.',
+  },
+]
+
+const hook = (h) => (height) => `
+  <div class="brand">${logo(44)}<span class="name">Roland Web Design</span></div>
+  <div class="mid">
+    <h1 style="font-size:${height > 1100 ? 74 : 64}px;font-weight:800;letter-spacing:-0.035em;line-height:1.08;color:${C.ink}">
+      ${h.punch}
+    </h1>
+    <p style="margin-top:30px;font-size:${height > 1100 ? 34 : 30}px;font-weight:600;line-height:1.36;color:${C.accentSoft};max-width:22ch">
+      ${h.turn}
+    </p>
+  </div>
+  <div class="foot">
+    <div class="proof">
+      <span class="item">${star} 5.0 on Google</span><span class="dot"></span><span class="item">5 live client sites</span>
+    </div>
+    <div class="cta">WhatsApp 064 070 3335</div>
+  </div>`
+
 const jobs = [
   { slug: 'offer-square', w: 1080, h: 1080, pad: 76, body: offer },
   { slug: 'offer-portrait', w: 1080, h: 1350, pad: 76, body: offer },
   { slug: 'price-square', w: 1080, h: 1080, pad: 76, body: price },
   { slug: 'price-portrait', w: 1080, h: 1350, pad: 76, body: price },
   { slug: 'reel-endcard', w: 1080, h: 1920, pad: 90, body: endcard },
+  ...hooks.flatMap((h) => [
+    { slug: `${h.slug}-portrait`, w: 1080, h: 1350, pad: 76, body: hook(h) },
+    { slug: `${h.slug}-square`, w: 1080, h: 1080, pad: 76, body: hook(h) },
+  ]),
 ]
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox'] })
