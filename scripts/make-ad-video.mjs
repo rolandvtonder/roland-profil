@@ -23,13 +23,13 @@ const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe'
 const W = 1080
 const H = 1350
 const PAD = 60
-const BAR_Y = 420
+const BAR_Y = 528
 const BAR_H = 38
 
 // The scrolling window differs by layout, and ffmpeg needs the same numbers
 // the CSS used, so they live here rather than being inferred from a render.
 const GEO = {
-  package: { x: 60, y: BAR_Y + BAR_H, w: 960, h: 496 },
+  package: { x: 60, y: BAR_Y + BAR_H, w: 960, h: 556 },
   phone: { x: 626, y: 296, w: 372, h: 800 },
 }
 
@@ -151,11 +151,20 @@ function html({ hole, shotUri, h1, layout, site }) {
   /* A filled band, not grey text. This is the offer -- it was the quietest
      thing on the ad and it is the reason anybody would message him. */
   .offer {
-    position: absolute; left: ${PAD}px; right: ${PAD}px; bottom: ${PAD}px;
-    padding: 26px 32px; border-radius: 20px;
+    position: absolute; padding: 24px 30px; border-radius: 20px;
     background: #2A62F4; box-shadow: 0 20px 55px rgba(42,98,244,0.4);
     display: flex; align-items: center; justify-content: space-between; gap: 20px;
   }
+  /* Package: full width, straight under the headline. */
+  .offer.pkg { left: ${PAD}px; right: ${PAD}px; top: 396px; }
+  /* Phone: it lives in the text column, so it stacks rather than sitting
+     beside a pill it has no room for. */
+  .offer.ph {
+    left: ${PAD}px; width: 530px; top: 600px;
+    flex-direction: column; align-items: flex-start; gap: 16px;
+  }
+  .offer.ph .big { font-size: 27px; line-height: 1.2; }
+  .offer.ph .small { font-size: 19px; }
   .offer .big { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; }
   .offer .small { margin-top: 6px; font-size: 20px; font-weight: 500; color: rgba(255,255,255,0.82); }
   .offer .free {
@@ -214,7 +223,7 @@ function html({ hole, shotUri, h1, layout, site }) {
   <div class="win">${hole ? '' : `<img src="${shotUri}" alt="">`}</div>
   <div class="list">${includes.map((i) => `<div><span>&check;</span>${i}</div>`).join('')}</div>`
   }
-  <div class="offer">
+  <div class="offer ${layout === 'phone' ? 'ph' : 'pkg'}">
     <div>
       <div class="big">I build your website before you pay</div>
       <div class="small">No upfront costs &mdash; you pay once you see what you get</div>
