@@ -116,7 +116,7 @@ function html({ hole, shotUri, h1, layout, site }) {
   .brand .name { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; color: ${C.ink}; }
   .wa { font-size: 23px; font-weight: 700; color: ${C.accentSoft}; white-space: nowrap; }
 
-  .head { position: absolute; left: ${PAD}px; right: ${PAD}px; top: 132px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .head { position: absolute; left: ${PAD}px; right: ${PAD}px; top: 118px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
   h1 { font-size: 62px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.06; color: ${C.ink}; }
   .price .from { font-size: 19px; font-weight: 600; color: ${C.inkSubtle}; letter-spacing: 0.08em; text-align: right; }
   .price .amt { font-size: 68px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: ${C.ink}; }
@@ -151,16 +151,20 @@ function html({ hole, shotUri, h1, layout, site }) {
     background: #2A62F4; box-shadow: 0 20px 55px rgba(42,98,244,0.4);
     display: flex; align-items: center; justify-content: space-between; gap: 20px;
   }
-  .offer .big { font-size: 33px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; }
-  .offer .small { margin-top: 6px; font-size: 22px; font-weight: 500; color: rgba(255,255,255,0.82); }
+  .offer .big { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; }
+  .offer .small { margin-top: 6px; font-size: 20px; font-weight: 500; color: rgba(255,255,255,0.82); }
   .offer .free {
-    flex: none; padding: 12px 20px; border-radius: 999px; background: #FFFFFF;
-    font-size: 25px; font-weight: 800; letter-spacing: 0.02em; color: #2A62F4;
+    flex: none; white-space: nowrap; padding: 12px 22px; border-radius: 999px; background: #FFFFFF;
+    font-size: 22px; font-weight: 800; letter-spacing: 0.04em; color: #2A62F4;
   }
   h1 em { font-style: normal; color: ${C.accentSoft}; }
+  .kicker {
+    margin-bottom: 16px; font-size: 21px; font-weight: 800;
+    letter-spacing: 0.14em; color: ${C.accentSoft};
+  }
 
   /* Phone layout: bold type on the left, one device on the right. */
-  .hook { position: absolute; left: ${PAD}px; top: 190px; width: 530px; }
+  .hook { position: absolute; left: ${PAD}px; top: 168px; width: 530px; }
   .hook h1 { font-size: 66px; line-height: 1.05; }
   .hook .sub { margin-top: 28px; font-size: 27px; font-weight: 600; line-height: 1.4; color: ${C.accentSoft}; }
   .hook .where { margin-top: 26px; font-size: 22px; font-weight: 600; color: ${C.inkSubtle}; }
@@ -189,15 +193,16 @@ function html({ hole, shotUri, h1, layout, site }) {
     layout === 'phone'
       ? `
   <div class="hook">
+    <div class="kicker">WEBSITE DESIGN &middot; ALBERTON</div>
     <h1>${h1}</h1>
-    <p class="sub">So I'll design your homepage first, and you decide after you have seen it.</p>
+    <p class="sub">So I build your whole website first, and you decide once you have seen it.</p>
     <p class="where">Websites from R3 500 &middot; Alberton, Gauteng</p>
   </div>
   <div class="phone"></div>
   <div class="screen">${hole ? '' : `<img src="${shotUri}" alt="">`}</div>`
       : `
   <div class="head">
-    <h1>${h1}</h1>
+    <div><div class="kicker">WEBSITE DESIGN &middot; ALBERTON</div><h1>${h1}</h1></div>
     <div class="price"><div class="from">FROM</div><div class="amt">R3 500</div></div>
   </div>
   <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">${site.domain}</span></div>
@@ -206,10 +211,10 @@ function html({ hole, shotUri, h1, layout, site }) {
   }
   <div class="offer">
     <div>
-      <div class="big">I'll design your homepage first</div>
-      <div class="small">You see it before you pay anything</div>
+      <div class="big">I build your website before you pay</div>
+      <div class="small">No upfront costs &mdash; you pay once you see what you get</div>
     </div>
-    <span class="free">FREE</span>
+    <span class="free">NO DEPOSIT</span>
   </div>
 </body></html>`
 }
