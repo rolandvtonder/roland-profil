@@ -1,13 +1,12 @@
-// Purpose-built ad creative, as opposed to the portfolio cards.
+// Ad creative, as opposed to the portfolio cards.
 //
 // The project cards show the work to someone who already knows who Roland is.
-// This has to stop a stranger: it leads with the offer, backs it with proof,
-// and says where to go. Almost no copy, because it is read at thumb speed in
-// a feed, not studied.
+// These have to stop a stranger: offer first, proof second, almost no copy,
+// because they are read at thumb speed in a feed rather than studied.
 //
 //   node scripts/make-ad-creative.mjs
 //
-// Output: social-posts/ads/free-preview-{square,story}.png
+// Output: social-posts/ads/
 
 import { writeFile, mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -22,17 +21,11 @@ const C = {
   lineStrong: 'rgba(141, 181, 255, 0.26)',
   ink: '#F4F7FF',
   inkMuted: '#A9B4CC',
+  inkSubtle: '#7D89A3',
   accentBright: '#5B95FF',
   accentSoft: '#8DB5FF',
   star: '#FFC24B',
 }
-
-const sizes = [
-  { slug: 'free-preview-square', w: 1080, h: 1080, scale: 1 },
-  // 4:5 is the tallest a feed post renders without cropping, and it takes up
-  // noticeably more screen than a square on a phone.
-  { slug: 'free-preview-portrait', w: 1080, h: 1350, scale: 1 },
-]
 
 const logo = (s) => `<svg width="${s}" height="${s}" viewBox="6.2 6 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M18.6 20.2 22.4 24.6" stroke="${C.accentBright}" stroke-width="3" stroke-linecap="round"/>
@@ -41,10 +34,7 @@ const logo = (s) => `<svg width="${s}" height="${s}" viewBox="6.2 6 21 21" fill=
 
 const star = `<svg width="26" height="26" viewBox="0 0 24 24" fill="${C.star}"><path d="M12 2l2.9 6.3 6.8.8-5 4.7 1.3 6.8L12 17.3 5.9 20.6l1.4-6.8-5-4.7 6.8-.8z"/></svg>`
 
-function html({ w, h }) {
-  const tall = h > w
-  const head = tall ? 92 : 80
-  return `<!doctype html>
+const shell = (w, h, pad, body) => `<!doctype html>
 <html><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +45,7 @@ function html({ w, h }) {
     width: ${w}px; height: ${h}px; overflow: hidden; background: ${C.page};
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased;
   }
-  .stage { position: relative; width: 100%; height: 100%; padding: 76px; display: flex; flex-direction: column; }
+  .stage { position: relative; width: 100%; height: 100%; padding: ${pad}px; display: flex; flex-direction: column; }
   .glow {
     position: absolute; top: -300px; right: -220px; width: 1000px; height: 1000px; border-radius: 50%;
     background: radial-gradient(circle, rgba(61,126,255,0.30) 0%, rgba(61,126,255,0.10) 44%, transparent 70%);
@@ -66,62 +56,120 @@ function html({ w, h }) {
   }
   .brand { position: relative; display: flex; align-items: center; gap: 14px; }
   .brand .name { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; color: ${C.ink}; }
-
   .mid { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; }
-  h1 {
-    font-size: ${head}px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.04; color: ${C.ink};
-  }
-  h1 .accent { color: ${C.accentSoft}; }
-  .sub { margin-top: 26px; font-size: 29px; font-weight: 500; line-height: 1.42; color: ${C.inkMuted}; max-width: 24ch; }
-
   .foot { position: relative; }
   .proof { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
   .proof .item { display: flex; align-items: center; gap: 9px; font-size: 24px; font-weight: 600; color: ${C.ink}; }
   .dot { width: 5px; height: 5px; border-radius: 50%; background: ${C.lineStrong}; }
   .cta {
-    margin-top: 30px; display: inline-flex; align-items: center; gap: 12px;
-    padding: 22px 34px; border-radius: 999px;
+    margin-top: 30px; display: inline-flex; align-items: center; padding: 22px 34px; border-radius: 999px;
     font-size: 27px; font-weight: 700; letter-spacing: -0.01em; color: #FFFFFF;
     background: #2A62F4; box-shadow: 0 18px 50px rgba(42,98,244,0.35);
   }
 </style></head>
-<body>
-  <div class="stage">
-    <div class="glow"></div><div class="glow-2"></div>
-    <div class="brand">${logo(44)}<span class="name">Roland Web Design</span></div>
+<body><div class="stage">
+  <div class="glow"></div><div class="glow-2"></div>
+  ${body}
+</div></body></html>`
 
-    <div class="mid">
-      <h1>I'll design your<br>new homepage.<br><span class="accent">Free.</span></h1>
-      <p class="sub">See it before you pay a cent. If you don't love it, you owe me nothing.</p>
+// ── The offer ────────────────────────────────────────────────────────────
+const offer = (h) => `
+  <div class="brand">${logo(44)}<span class="name">Roland Web Design</span></div>
+  <div class="mid">
+    <h1 style="font-size:${h > 1100 ? 92 : 80}px;font-weight:800;letter-spacing:-0.035em;line-height:1.04;color:${C.ink}">
+      I'll design your<br>new homepage.<br><span style="color:${C.accentSoft}">Free.</span>
+    </h1>
+    <p style="margin-top:26px;font-size:29px;font-weight:500;line-height:1.42;color:${C.inkMuted};max-width:24ch">
+      See it before you pay a cent. If you don't love it, you owe me nothing.
+    </p>
+  </div>
+  <div class="foot">
+    <div class="proof">
+      <span class="item">${star} 5.0 on Google</span><span class="dot"></span><span class="item">5 live client sites</span>
     </div>
+    <div class="cta">rolandwebdesign.co.za</div>
+  </div>`
 
-    <div class="foot">
-      <div class="proof">
-        <span class="item">${star} 5.0 on Google</span>
-        <span class="dot"></span>
-        <span class="item">5 live client sites</span>
-      </div>
-      <div class="cta">rolandwebdesign.co.za</div>
+// ── Published prices ─────────────────────────────────────────────────────
+// The numbers are the creative. No competitor locally publishes theirs, and
+// a price people cannot afford filters them out before they waste his time.
+const rows = [
+  ['R3 500', 'One-page website'],
+  ['R7 500', 'Business website'],
+  ['R15 000', 'Online store'],
+]
+const price = (h) => `
+  <div class="brand">${logo(44)}<span class="name">Roland Web Design</span></div>
+  <div class="mid">
+    <h1 style="font-size:${h > 1100 ? 60 : 54}px;font-weight:800;letter-spacing:-0.03em;line-height:1.1;color:${C.ink};max-width:17ch">
+      Most web designers won't tell you what a website costs.
+    </h1>
+    <div style="margin-top:${h > 1100 ? 54 : 44}px;display:flex;flex-direction:column;gap:${h > 1100 ? 22 : 18}px">
+      ${rows
+        .map(
+          ([amount, label]) => `
+      <div style="display:flex;align-items:baseline;gap:22px;border-top:1px solid ${C.lineStrong};padding-top:${h > 1100 ? 20 : 16}px">
+        <span style="font-size:${h > 1100 ? 58 : 50}px;font-weight:800;letter-spacing:-0.03em;color:${C.accentSoft};min-width:${h > 1100 ? 230 : 200}px">${amount}</span>
+        <span style="font-size:${h > 1100 ? 30 : 27}px;font-weight:500;color:${C.inkMuted}">${label}</span>
+      </div>`,
+        )
+        .join('')}
     </div>
   </div>
-</body></html>`
-}
+  <div class="foot">
+    <p style="font-size:26px;font-weight:600;color:${C.ink};margin-bottom:6px">Free homepage design first.</p>
+    <p style="font-size:24px;font-weight:500;color:${C.inkSubtle}">You see it before you pay anything.</p>
+    <div class="cta">rolandwebdesign.co.za</div>
+  </div>`
+
+// ── Reel end card ────────────────────────────────────────────────────────
+// Three seconds on the end of a scroll-through turns a portfolio piece into
+// an ad: the site does the showing, this does the asking.
+const endcard = () => `
+  <div style="position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:34px">
+    <div class="brand" style="justify-content:center">${logo(58)}<span class="name" style="font-size:36px">Roland Web Design</span></div>
+    <h1 style="font-size:84px;font-weight:800;letter-spacing:-0.035em;line-height:1.06;color:${C.ink}">
+      Want one<br>like this?<br><span style="color:${C.accentSoft}">Yours free first.</span>
+    </h1>
+    <p style="font-size:32px;font-weight:500;line-height:1.4;color:${C.inkMuted};max-width:20ch">
+      I design your homepage before you pay a cent.
+    </p>
+    <div class="cta" style="margin-top:14px;font-size:32px;padding:26px 42px">rolandwebdesign.co.za</div>
+  </div>`
+
+const jobs = [
+  { slug: 'offer-square', w: 1080, h: 1080, pad: 76, body: offer },
+  { slug: 'offer-portrait', w: 1080, h: 1350, pad: 76, body: offer },
+  { slug: 'price-square', w: 1080, h: 1080, pad: 76, body: price },
+  { slug: 'price-portrait', w: 1080, h: 1350, pad: 76, body: price },
+  { slug: 'reel-endcard', w: 1080, h: 1920, pad: 90, body: endcard },
+]
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox'] })
 const page = await browser.newPage()
 const outDir = path.join(root, 'social-posts/ads')
 await mkdir(outDir, { recursive: true })
 
-for (const size of sizes) {
-  await page.setViewport({ width: size.w, height: size.h, deviceScaleFactor: size.scale })
-  await page.setContent(html(size), { waitUntil: 'load', timeout: 60000 })
+for (const job of jobs) {
+  await page.setViewport({ width: job.w, height: job.h, deviceScaleFactor: 1 })
+  await page.setContent(shell(job.w, job.h, job.pad, job.body(job.h)), { waitUntil: 'load', timeout: 60000 })
   await page.evaluate(() => document.fonts.ready)
-  if (!(await page.evaluate(() => document.fonts.check('800 80px "Plus Jakarta Sans"'))))
+  if (!(await page.evaluate(() => document.fonts.check('800 60px "Plus Jakarta Sans"'))))
     throw new Error('Plus Jakarta Sans did not load')
 
-  await writeFile(path.join(outDir, `${size.slug}.png`), await page.screenshot({ type: 'png' }))
-  console.log(`  ${size.slug}.png  ${size.w}x${size.h}`)
+  // Catch copy that has overrun the frame rather than shipping it clipped.
+  // Measured off the content, not scrollHeight: the glows are positioned
+  // outside the frame on purpose and would read as a 340px overflow.
+  const overflow = await page.evaluate(() => {
+    const els = [...document.querySelectorAll('.brand, .mid, .foot, h1, p, .cta')]
+    const bottom = Math.max(...els.map((e) => e.getBoundingClientRect().bottom))
+    return Math.round(bottom - window.innerHeight)
+  })
+  if (overflow > 2) throw new Error(`${job.slug}: content overflows the frame by ${overflow}px`)
+
+  await writeFile(path.join(outDir, `${job.slug}.png`), await page.screenshot({ type: 'png' }))
+  console.log(`  ${job.slug}.png  ${job.w}x${job.h}`)
 }
 
 await browser.close()
-console.log(`\n${sizes.length} ad creatives in social-posts/ads/`)
+console.log(`\n${jobs.length} creatives in social-posts/ads/`)
