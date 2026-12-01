@@ -25,10 +25,13 @@ const H = 1350
 const PAD = 60
 const BAR_Y = 420
 const BAR_H = 38
-const WIN_X = 60
-const WIN_Y = BAR_Y + BAR_H
-const WIN_W = 960
-const WIN_H = 496
+
+// The scrolling window differs by layout, and ffmpeg needs the same numbers
+// the CSS used, so they live here rather than being inferred from a render.
+const GEO = {
+  package: { x: 60, y: BAR_Y + BAR_H, w: 960, h: 496 },
+  phone: { x: 626, y: 296, w: 372, h: 800 },
+}
 
 const FPS = 30
 const HOLD = 1
@@ -36,14 +39,29 @@ const SCROLL = 9
 const DUR = HOLD * 2 + SCROLL // 11s of motion...
 const TOTAL = 12 // ...and a beat on the end
 
-const SITE = { image: 'public/work/karam-motors.webp', domain: 'karammotors.co.za' }
+const SITES = {
+  karam: { image: 'public/work/karam-motors.webp', domain: 'karammotors.co.za' },
+  bokkoms: { image: 'public/work/bokkoms.webp', domain: 'stayatbokkomsinpaternoster.com' },
+}
 
-// Two headlines over one layout. The bakkie line and the free-preview offer
-// are the same argument -- you would not buy unseen, so I will show you first
-// -- which is why that variant reads as one thought rather than two.
+// Two layouts, because one of them has to lose.
+//
+// `package` is dense: price, checklist, desktop browser. It answers every
+// question a stranger has in one frame, which is what South African web design
+// ads do and what Roland's minimal first attempt did not.
+//
+// `phone` is the opposite bet: bold type, one device, no list. It shows the
+// site on a phone because that is how almost everyone in this audience browses,
+// and it uses a different client so the two ads do not look like one campaign
+// about one dealership.
+//
+// Research says the format that actually wins for local service businesses is
+// neither -- it is the owner talking to camera on a phone. That needs Roland
+// in front of a lens, which is a separate job. These are what can ship today.
 const variants = [
-  { slug: 'package', h1: 'A website that<br>brings you<br><em>more calls.</em>' },
-  { slug: 'package-bakkie', h1: "You wouldn't buy<br>a bakkie without<br><em>driving it.</em>" },
+  { slug: 'package', layout: 'package', site: 'karam', h1: 'A website that<br>brings you<br><em>more calls.</em>' },
+  { slug: 'package-bakkie', layout: 'package', site: 'karam', h1: "You wouldn't buy<br>a bakkie without<br><em>driving it.</em>" },
+  { slug: 'phone-bakkie', layout: 'phone', site: 'bokkoms', h1: "You wouldn't buy<br>a bakkie without<br><em>driving it.</em>" },
 ]
 
 const C = {
@@ -74,7 +92,7 @@ const logo = `<svg width="40" height="40" viewBox="6.2 6 21 21" fill="none" xmln
 </svg>`
 const star = `<svg width="22" height="22" viewBox="0 0 24 24" fill="${C.star}"><path d="M12 2l2.9 6.3 6.8.8-5 4.7 1.3 6.8L12 17.3 5.9 20.6l1.4-6.8-5-4.7 6.8-.8z"/></svg>`
 
-function html({ hole, shotUri, h1 }) {
+function html({ hole, shotUri, h1, layout, site }) {
   return `<!doctype html>
 <html><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,7 +122,7 @@ function html({ hole, shotUri, h1 }) {
   .price .amt { font-size: 68px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: ${C.ink}; }
 
   .bar {
-    position: absolute; left: ${WIN_X}px; top: ${BAR_Y}px; width: ${WIN_W}px; height: ${BAR_H}px;
+    position: absolute; left: ${GEO.package.x}px; top: ${BAR_Y}px; width: ${GEO.package.w}px; height: ${BAR_H}px;
     display: flex; align-items: center; gap: 7px; padding: 0 15px;
     background: ${C.surface2}; border: 1px solid ${C.lineStrong}; border-bottom: 1px solid ${C.line};
     border-radius: 16px 16px 0 0;
@@ -112,14 +130,14 @@ function html({ hole, shotUri, h1 }) {
   .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(141,181,255,0.22); }
   .url { margin-left: 12px; font-size: 16px; font-weight: 500; color: ${C.inkSubtle}; }
   .win {
-    position: absolute; left: ${WIN_X}px; top: ${WIN_Y}px; width: ${WIN_W}px; height: ${WIN_H}px;
+    position: absolute; left: ${GEO.package.x}px; top: ${GEO.package.y}px; width: ${GEO.package.w}px; height: ${GEO.package.h}px;
     overflow: hidden; border: 1px solid ${C.lineStrong}; border-top: none; border-radius: 0 0 16px 16px;
     background: ${hole ? 'transparent' : '#000'};
   }
   .win img { display: block; width: 100%; }
 
   .list {
-    position: absolute; left: ${PAD}px; right: ${PAD}px; top: ${WIN_Y + WIN_H + 32}px;
+    position: absolute; left: ${PAD}px; right: ${PAD}px; top: ${GEO.package.y + GEO.package.h + 32}px;
     display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px;
   }
   .list div { display: flex; align-items: flex-start; gap: 10px; font-size: 23px; font-weight: 500; line-height: 1.3; color: ${C.inkMuted}; }
@@ -140,6 +158,24 @@ function html({ hole, shotUri, h1 }) {
     font-size: 25px; font-weight: 800; letter-spacing: 0.02em; color: #2A62F4;
   }
   h1 em { font-style: normal; color: ${C.accentSoft}; }
+
+  /* Phone layout: bold type on the left, one device on the right. */
+  .hook { position: absolute; left: ${PAD}px; top: 190px; width: 530px; }
+  .hook h1 { font-size: 66px; line-height: 1.05; }
+  .hook .sub { margin-top: 28px; font-size: 27px; font-weight: 600; line-height: 1.4; color: ${C.accentSoft}; }
+  .hook .where { margin-top: 26px; font-size: 22px; font-weight: 600; color: ${C.inkSubtle}; }
+  .phone {
+    position: absolute; left: ${GEO.phone.x - 14}px; top: ${GEO.phone.y - 14}px;
+    width: ${GEO.phone.w + 28}px; height: ${GEO.phone.h + 28}px;
+    border-radius: 48px; background: transparent; border: 14px solid #05070E; /* a border, not a filled block: a filled one covers the hole the video shows through */
+    box-shadow: 0 40px 90px rgba(0,0,0,0.6);
+  }
+  .screen {
+    position: absolute; left: ${GEO.phone.x}px; top: ${GEO.phone.y}px;
+    width: ${GEO.phone.w}px; height: ${GEO.phone.h}px;
+    overflow: hidden; border-radius: 36px; background: ${hole ? 'transparent' : '#000'};
+  }
+  .screen img { display: block; width: 100%; }
   .rating { display: flex; align-items: center; gap: 7px; font-size: 21px; font-weight: 700; color: ${C.ink}; }
 </style></head>
 <body>
@@ -149,13 +185,25 @@ function html({ hole, shotUri, h1 }) {
     <span class="rating">${star} 5.0 on Google</span>
     <span class="wa">WhatsApp 064 070 3335</span>
   </div>
+  ${
+    layout === 'phone'
+      ? `
+  <div class="hook">
+    <h1>${h1}</h1>
+    <p class="sub">So I'll design your homepage first, and you decide after you have seen it.</p>
+    <p class="where">Websites from R3 500 &middot; Alberton, Gauteng</p>
+  </div>
+  <div class="phone"></div>
+  <div class="screen">${hole ? '' : `<img src="${shotUri}" alt="">`}</div>`
+      : `
   <div class="head">
     <h1>${h1}</h1>
     <div class="price"><div class="from">FROM</div><div class="amt">R3 500</div></div>
   </div>
-  <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">${SITE.domain}</span></div>
+  <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">${site.domain}</span></div>
   <div class="win">${hole ? '' : `<img src="${shotUri}" alt="">`}</div>
-  <div class="list">${includes.map((i) => `<div><span>&check;</span>${i}</div>`).join('')}</div>
+  <div class="list">${includes.map((i) => `<div><span>&check;</span>${i}</div>`).join('')}</div>`
+  }
   <div class="offer">
     <div>
       <div class="big">I'll design your homepage first</div>
@@ -178,8 +226,11 @@ function run(args) {
 const outDir = path.join(root, 'social-posts/ads')
 await mkdir(outDir, { recursive: true })
 
-const shot = await readFile(path.join(root, SITE.image))
-const shotUri = `data:image/webp;base64,${shot.toString('base64')}`
+const shots = {}
+for (const key of Object.keys(SITES)) {
+  const buf = await readFile(path.join(root, SITES[key].image))
+  shots[key] = `data:image/webp;base64,${buf.toString('base64')}`
+}
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox'] })
 const page = await browser.newPage()
@@ -187,7 +238,11 @@ await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 })
 
 for (const variant of variants) {
   for (const hole of [true, false]) {
-    await page.setContent(html({ hole, shotUri, h1: variant.h1 }), { waitUntil: 'load', timeout: 60000 })
+    const site = SITES[variant.site]
+    await page.setContent(
+      html({ hole, shotUri: shots[variant.site], h1: variant.h1, layout: variant.layout, site }),
+      { waitUntil: 'load', timeout: 60000 },
+    )
     await page.evaluate(() => document.fonts.ready)
     if (!(await page.evaluate(() => document.fonts.check('800 62px "Plus Jakarta Sans"'))))
       throw new Error('Plus Jakarta Sans did not load')
@@ -200,21 +255,21 @@ for (const variant of variants) {
 }
 await browser.close()
 
-const pan = `(ih-${WIN_H})*clip((t-${HOLD})/${SCROLL},0,1)`
-
 for (const variant of variants) {
+  const g = GEO[variant.layout]
+  const pan = `(ih-${g.h})*clip((t-${HOLD})/${SCROLL},0,1)`
   const surround = path.join(outDir, `${variant.slug}-surround.png`)
   const out = path.join(outDir, `${variant.slug}-video.mp4`)
   await run([
     '-y',
-    '-loop', '1', '-i', path.join(root, SITE.image),
+    '-loop', '1', '-i', path.join(root, SITES[variant.site].image),
     '-loop', '1', '-i', surround,
     '-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100',
     '-filter_complex',
     [
       `color=c=0x060A14:s=${W}x${H}:r=${FPS}:d=${TOTAL}[bg]`,
-      `[0:v]scale=${WIN_W}:-2,crop=${WIN_W}:${WIN_H}:0:'${pan}'[pan]`,
-      `[bg][pan]overlay=${WIN_X}:${WIN_Y}[base]`,
+      `[0:v]scale=${g.w}:-2,crop=${g.w}:${g.h}:0:'${pan}'[pan]`,
+      `[bg][pan]overlay=${g.x}:${g.y}[base]`,
       `[base][1:v]overlay=0:0,format=yuv420p[v]`,
     ].join(';'),
     '-map', '[v]', '-map', '2:a',
