@@ -76,9 +76,19 @@ ${schemas.map((s) => `    <script type="application/ld+json">\n${json(s).split('
 `
 }
 
-function entryTsx(view, slug) {
-  // The pixel is initialised here rather than in the HTML head, so its ID
-  // lives in exactly one file. See src/lib/pixel.ts.
+/**
+ * The only entry template. `props` is the JSX attribute string for the view,
+ * so a page needing an extra prop -- or none at all -- goes through here too.
+ *
+ * It used to take just a slug, and the industry pages and /testimonial/ each
+ * kept their own copy because they did not fit. When the Meta Pixel was added
+ * here those seven pages silently did not get it, which is exactly what a
+ * second copy of a template is for.
+ *
+ * The pixel is initialised here rather than in the HTML head so its ID lives
+ * in one file. See src/lib/pixel.ts.
+ */
+function entryTsx(view, props = '') {
   return `import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '../index.css'
@@ -89,7 +99,7 @@ initPixel()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <${view} slug="${slug}" />
+    <${view}${props} />
   </StrictMode>,
 )
 `
@@ -122,7 +132,7 @@ for (const page of sectionPages) {
       ],
     }),
   )
-  await write(path.join(root, 'src', 'entries', `${entry}.tsx`), entryTsx('SectionPageView', page.slug))
+  await write(path.join(root, 'src', 'entries', `${entry}.tsx`), entryTsx('SectionPageView', ` slug="${page.slug}"`))
 }
 
 // ── Service pages ────────────────────────────────────────────────────────
@@ -159,7 +169,7 @@ for (const page of servicePages) {
       ],
     }),
   )
-  await write(path.join(root, 'src', 'entries', `${entry}.tsx`), entryTsx('ServicePageView', page.slug))
+  await write(path.join(root, 'src', 'entries', `${entry}.tsx`), entryTsx('ServicePageView', ` slug="${page.slug}"`))
 }
 
 // ── Industry pages ───────────────────────────────────────────────────────
@@ -196,17 +206,7 @@ for (const page of industryPages) {
   )
   await write(
     path.join(root, 'src', 'entries', `${entry}.tsx`),
-    `import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import '../index.css'
-import ServicePageView from '../pages/ServicePageView'
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <ServicePageView slug="${page.slug}" kind="industry" />
-  </StrictMode>,
-)
-`,
+    entryTsx('ServicePageView', ` slug="${page.slug}" kind="industry"`),
   )
 }
 
@@ -241,7 +241,7 @@ for (const study of caseStudies) {
       ],
     }),
   )
-  await write(path.join(root, 'src', 'entries', `${entry}.tsx`), entryTsx('CaseStudyView', study.slug))
+  await write(path.join(root, 'src', 'entries', `${entry}.tsx`), entryTsx('CaseStudyView', ` slug="${study.slug}"`))
 }
 
 // ── Testimonial page ─────────────────────────────────────────────────────
@@ -258,20 +258,7 @@ await write(
     schemas: [],
   }),
 )
-await write(
-  path.join(root, 'src', 'entries', 'testimonial.tsx'),
-  `import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import '../index.css'
-import TestimonialPage from '../pages/TestimonialPage'
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <TestimonialPage />
-  </StrictMode>,
-)
-`,
-)
+await write(path.join(root, 'src', 'entries', 'testimonial.tsx'), entryTsx('TestimonialPage'))
 
 // ── Sitemap ──────────────────────────────────────────────────────────────
 const today = new Date().toISOString().slice(0, 10)
