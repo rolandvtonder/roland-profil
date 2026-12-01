@@ -18,6 +18,7 @@ import type { ChangeEvent, FormEvent, ReactNode } from 'react'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 import { site, socials, whatsappUrl } from '../content'
+import { trackLead } from '../lib/pixel'
 
 type Status = 'idle' | 'sending' | 'sent' | 'mailto' | 'error'
 type Field = 'name' | 'business' | 'email' | 'phone' | 'website' | 'message'
@@ -166,6 +167,9 @@ export default function Contact({ heading = true }: { heading?: boolean } = {}) 
       })
       const result = (await response.json()) as { success?: boolean }
       if (!response.ok || !result.success) throw new Error('Form service rejected the submission')
+      // Only once Web3Forms has actually accepted it. Firing on click would
+      // teach Meta to find people who start the form and abandon it.
+      trackLead()
       setStatus('sent')
     } catch {
       setStatus('error')

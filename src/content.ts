@@ -108,8 +108,11 @@ export const privacySections: { title: string; body: string[] }[] = [
   {
     title: 'Cookies and tracking',
     body: [
-      'This site sets no cookies of its own, runs no analytics and carries no advertising or tracking pixels. Nothing follows you around after you leave.',
-      'It is hosted on GitHub Pages. Like every web host, their servers keep ordinary request logs that include IP addresses, for security and reliability. I do not have access to those logs and do not use them.',
+      'This site runs the Meta Pixel, which is Facebook and Instagram advertising measurement. It sets cookies and tells Meta that a browser visited this site, and separately that a preview request was submitted. I use it to see which of my adverts actually produce enquiries rather than clicks, and to avoid showing adverts to people who have already been in touch.',
+      'It does not send Meta anything you typed. Your name, your email address and your message go to my inbox and nowhere else.',
+      'If you would rather not be measured this way, a browser content blocker stops it, and so does opting out of interest-based advertising in your Facebook or Instagram settings. Nothing on this site stops working if you do.',
+      'There are no other trackers. No Google Analytics, no advertising networks, nothing sold on to anybody.',
+      'The site is hosted on GitHub Pages. Like every web host, their servers keep ordinary request logs that include IP addresses, for security and reliability. I do not have access to those logs and do not use them.',
     ],
   },
   {
@@ -122,7 +125,7 @@ export const privacySections: { title: string; body: string[] }[] = [
   {
     title: 'Changes to this page',
     body: [
-      'The date at the top is the last time anything here changed. If I ever add analytics or advertising tracking to this site, this page will say so before it goes live, not after.',
+      'The date at the top is the last time anything here changed. If I ever add anything else that measures or tracks you, this page will say so in the same breath, not afterwards.',
     ],
   },
 ]

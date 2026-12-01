@@ -77,10 +77,15 @@ ${schemas.map((s) => `    <script type="application/ld+json">\n${json(s).split('
 }
 
 function entryTsx(view, slug) {
+  // The pixel is initialised here rather than in the HTML head, so its ID
+  // lives in exactly one file. See src/lib/pixel.ts.
   return `import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '../index.css'
+import { initPixel } from '../lib/pixel'
 import ${view} from '../pages/${view}'
+
+initPixel()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
