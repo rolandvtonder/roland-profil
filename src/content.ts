@@ -43,7 +43,7 @@ export const site = {
 export const whatsappUrl = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(site.whatsapp.message)}`
 
 // The main call to action, used in the navbar, hero and throughout the page.
-export const previewCta = { label: 'Get a Free Preview', href: '/contact/' }
+export const mainCta = { label: 'See It Before You Pay', href: '/contact/' }
 
 // Add a full URL to show a profile in the Contact section and footer.
 // An empty href is skipped, so a profile only appears once it has something on it.
@@ -81,7 +81,7 @@ export const privacySections: { title: string; body: string[] }[] = [
     title: 'What I collect',
     body: [
       'Only what you type into one of two forms, and nothing else. There is no account to create, no login, and no mailing list.',
-      'The free preview request asks for your name, your business name and your email address, and optionally a phone number and your current website, along with whatever you write in the message.',
+      'The enquiry form asks for your name, your business name and your email address, and optionally a phone number and your current website, along with whatever you write in the message.',
       'The testimonial form asks for your name, your business, your role and your words, plus a tick to confirm you are happy for them to be published.',
     ],
   },
@@ -145,9 +145,9 @@ export const hero = {
   badge: 'Available for new projects',
   title: 'Websites That Bring You',
   titleAccent: 'More Calls & Enquiries',
-  primaryCta: { label: 'Get a free homepage preview', href: '/#contact' }, // stays an anchor: the form is on the homepage too
+  primaryCta: { label: 'See your site before you pay', href: '/#contact' }, // stays an anchor: the form is on the homepage too
   blurb:
-    'I design and build fast, modern websites for growing businesses, and I’ll design your homepage first so you can see your new site before you spend a cent.',
+    'I design and build fast, modern websites for growing businesses — and I build yours before you pay a cent, so you see the whole thing before you decide.',
 }
 
 // ── Work ─────────────────────────────────────────────────────────────────
@@ -328,13 +328,13 @@ export const projects: Project[] = [
 // ── How it works ─────────────────────────────────────────────────────────
 export const processSteps = [
   {
-    title: 'Free homepage preview',
-    text: 'Tell me about your business and I’ll design your new homepage for free. No cost, no obligation.',
-    badge: 'Free',
+    title: 'I build it first',
+    text: 'Tell me about your business and I build your website. No deposit, no obligation, nothing to sign.',
+    badge: 'No deposit',
   },
   {
-    title: 'Build & refine',
-    text: 'Love it? I build the rest of your site and we fine-tune it together until it feels right.',
+    title: 'See it and refine',
+    text: 'You look at the real site, not a mockup, and we fine-tune it together until it feels right.',
   },
   {
     title: 'Launch',
@@ -437,7 +437,7 @@ export type Package = {
 export const packages: Package[] = [
   {
     name: 'Starter',
-    price: 3500,
+    price: 5000,
     tagline: 'A single page that does its job.',
     includes: [
       'One-page website',
@@ -447,7 +447,7 @@ export const packages: Package[] = [
       'WhatsApp button',
       'Your domain connected and live',
     ],
-    cta: { label: 'Start with a free preview', href: '/contact/' },
+    cta: { label: 'Start with no deposit', href: '/contact/' },
   },
   {
     name: 'Business',
@@ -462,7 +462,7 @@ export const packages: Package[] = [
       'Photo galleries and service pages',
       'Usually live within two weeks',
     ],
-    cta: { label: 'Start with a free preview', href: '/contact/' },
+    cta: { label: 'Start with no deposit', href: '/contact/' },
   },
   {
     name: 'E-commerce',
@@ -476,7 +476,7 @@ export const packages: Package[] = [
       'Delivery and collection options',
       'Built for Google Shopping',
     ],
-    cta: { label: 'Start with a free preview', href: '/contact/' },
+    cta: { label: 'Start with no deposit', href: '/contact/' },
   },
   {
     name: 'Something else',
@@ -584,7 +584,7 @@ export const adsConditions = [
 
 // Shown under the packages, because it applies to all of them.
 export const pricingNote =
-  'Every package starts with a free homepage design, so you see your new site before you pay anything. Prices are a starting point: you get a fixed quote upfront once I know what you need, and there are no surprises after that.'
+  'I build your website before you pay anything, so you see the whole thing before any money changes hands. Prices are a starting point: you get a fixed quote upfront once I know what you need, and there are no surprises after that.'
 
 // ── About ────────────────────────────────────────────────────────────────
 export const about = {
@@ -593,14 +593,14 @@ export const about = {
   // Draft story: add a personal touch (how you started, what you enjoy) whenever you like.
   paragraphs: [
     'I’m a web designer and developer based in Johannesburg, South Africa, and I work with clients across South Africa, the United States and beyond — all remotely. I build fast, modern websites, mobile apps and custom software for everyone from plumbers and electricians to travel agencies, event companies and crane hire firms, designed to turn visitors into calls, enquiries and bookings.',
-    'Every project starts the same way: I design a free preview of your homepage, so you can see exactly what you’re getting before you spend a cent. If you love it, I build the rest, take it live and stay just a WhatsApp away for changes.',
+    'Every project starts the same way: I build your website first, so you can see exactly what you’re getting before you spend a cent. If you are happy with it, I take it live and stay just a WhatsApp away for changes.',
   ],
   // PLACEHOLDER: put your photo in /public (e.g. /public/roland.jpg) and set photo: '/roland.jpg'
   photo: '',
   photoAlt: 'Roland, web designer in Johannesburg, South Africa',
   values: [
     { icon: ChatsCircleIcon, title: 'One point of contact', text: 'You deal with me directly, from the first chat to launch day.' },
-    { icon: EyeIcon, title: 'See it before you pay', text: 'Your homepage preview is free, with no obligation.' },
+    { icon: EyeIcon, title: 'See it before you pay', text: 'No deposit. You pay once the site is built and you are happy with it.' },
     { icon: LightningIcon, title: 'Fast by default', text: 'Quick-loading, mobile-first sites that are ready for Google.' },
   ] satisfies { icon: Icon; title: string; text: string }[],
 }
@@ -610,12 +610,12 @@ export const faqs = [
   {
     question: 'How much does a website cost?',
     answer:
-      'One-page sites start at R3 500, business websites at R7 500 and online stores at R15 000. Apps and custom software are quoted individually. See the pricing page for what each one includes — and you get a fixed quote upfront after your free homepage preview, so there are no surprises.',
+      'One-page sites start at R5 000, business websites at R7 500 and online stores at R15 000. Apps and custom software are quoted individually. See the pricing page for what each one includes — and you get a fixed quote upfront before anything starts, so there are no surprises.',
   },
   {
     question: 'How long does it take?',
     answer:
-      'Your free preview usually takes a few days. Most small business websites are live within one to two weeks after you say yes, depending on how quickly we finalise your content — when you already have your text and photos ready, it’s often quicker.',
+      'Most small business websites are built and live within one to two weeks, depending on how quickly we finalise your content — when you already have your text and photos ready, it’s often quicker.',
   },
   {
     question: 'Do I need my own domain and hosting?',

@@ -106,7 +106,7 @@ export const servicePages: ServicePage[] = [
     icon: 'penNib',
     title: 'Web Design | Roland Web Design',
     description:
-      'Custom website design for South African businesses. No templates. See your new homepage designed for free before you spend a cent.',
+      'Custom website design for South African businesses. No templates. I build your website before you pay a cent.',
     heading: 'Web design that',
     headingAccent: 'earns its keep.',
     intro:
@@ -121,10 +121,10 @@ export const servicePages: ServicePage[] = [
       { title: 'One obvious next step', text: 'Every page points at a single action, whether that is a call, a WhatsApp, a quote request or a booking.' },
       { title: 'Wireframes before pixels', text: 'We agree the structure before anything gets styled, so changes happen while they are cheap.' },
       { title: 'Your content, written properly', text: 'If you have no copy, I will draft it. Most clients find this the hardest part, so I do not leave you to it.' },
-      { title: 'A free homepage first', text: 'You see a real design of your actual homepage before any money changes hands.' },
+      { title: 'No deposit', text: 'You see your finished website before any money changes hands.' },
     ],
     process: [
-      { step: '01', title: 'Free homepage preview', text: 'Tell me about your business and I design your new homepage. No cost, no obligation, nothing to sign.' },
+      { step: '01', title: 'I build it first', text: 'Tell me about your business and I build your website. No deposit, no obligation, nothing to sign.' },
       { step: '02', title: 'Refine together', text: 'Love it? We adjust until it feels right. Colours, wording, photos, layout.' },
       { step: '03', title: 'Build the rest', text: 'I build out the remaining pages in the agreed style and keep you updated as it comes together.' },
       { step: '04', title: 'Launch', text: 'Domain connected, hosting set up, ready for Google, and live.' },
@@ -136,7 +136,7 @@ export const servicePages: ServicePage[] = [
       'Any business whose current site was built more than five years ago',
     ],
     faqs: [
-      { question: 'How much does a website design cost?', answer: 'It depends on how many pages and features you need. You get a fixed quote upfront after your free homepage preview, so there are no surprises halfway through.' },
+      { question: 'How much does a website design cost?', answer: 'It depends on how many pages and features you need. You get a fixed quote upfront before anything starts, so there are no surprises halfway through.' },
       { question: 'Do you use templates?', answer: 'No. Every site is designed around your business. Templates are why so many small business websites look like each other, and looking like everyone else is the opposite of what you are paying for.' },
       { question: 'What if I do not like the design?', answer: 'That is exactly why the first homepage is free. If it is not right, you have lost nothing and owe me nothing.' },
       { question: 'Can you redesign my existing site?', answer: 'Yes, and it is often the quickest win. You already have content and search history; a redesign keeps both and fixes how it looks and converts.' },
@@ -383,7 +383,7 @@ export const industryPages: ServicePage[] = [
       { title: 'WhatsApp tied to the car', text: 'The enquiry opens with the vehicle already attached, so nobody has to explain which bakkie they were looking at.' },
     ],
     process: [
-      { step: '01', title: 'Free homepage preview', text: 'Send me a few of your cars and I will design your homepage for free, so you can see it before deciding anything.' },
+      { step: '01', title: 'I build it first', text: 'Send me a few of your cars and I will build your site, so you can see it before deciding anything.' },
       { step: '02', title: 'Sort out the stock side', text: 'How many cars you carry, how fast they turn, who loads them and whether photos come from you or a feed.' },
       { step: '03', title: 'Build', text: 'Stock, finance, trade-ins and the story of the business, tested on a phone throughout — which is where almost all car browsing happens.' },
       { step: '04', title: 'Launch and get found', text: 'Live on your domain, with your Google Business Profile set up so people searching for a dealer in your area find you.' },
@@ -400,7 +400,7 @@ export const industryPages: ServicePage[] = [
       { question: 'How does stock get updated when cars sell?', answer: 'Adding, editing and removing cars has to be quick and must not need a developer every time. How we set it up depends on how many cars you carry and how fast they move, and we work that out before building.' },
       { question: 'Should I show prices on my website?', answer: 'In almost every case, yes. Hiding the price to force a phone call wins the few who call and loses everyone who was comparing. A buyer who has seen the price and worked out their instalment is a far warmer lead than one who had to ask.' },
       { question: 'Can the site handle finance applications?', answer: 'Yes — your lenders, the document checklist and an application that arrives with enough detail to act on. It can include a repayment estimator so buyers answer the affordability question themselves.' },
-      { question: 'What does a dealership website cost?', answer: 'It depends on how many cars you carry and whether you need finance tools and trade-in forms. You get a fixed quote upfront, and the homepage design is free either way.' },
+      { question: 'What does a dealership website cost?', answer: 'It depends on how many cars you carry and whether you need finance tools and trade-in forms. You get a fixed quote upfront, and no deposit either way.' },
     ],
     relatedProjects: ['Karam Motors'],
   },
@@ -427,7 +427,7 @@ export const industryPages: ServicePage[] = [
       { title: 'WhatsApp for the awkward questions', text: 'Late check-in, a cot, the dog. The questions people will not book without asking, answered in a chat rather than lost.' },
     ],
     process: [
-      { step: '01', title: 'Free homepage preview', text: 'Send me your best photographs and your rates, and I will design your homepage for free so you can see it before deciding.' },
+      { step: '01', title: 'I build it first', text: 'Send me your best photographs and your rates, and I will build your site so you can see it before deciding.' },
       { step: '02', title: 'Sort out the booking side', text: 'How you keep your calendar now, whether you need deposits, and how direct bookings should reach you.' },
       { step: '03', title: 'Build', text: 'Rooms, rates, the area guide, the gallery and the booking flow, tested on a phone throughout.' },
       { step: '04', title: 'Launch and get found', text: 'Live on your domain, with your Google Business Profile set up so people searching your town can find you.' },
@@ -452,7 +452,7 @@ export const industryPages: ServicePage[] = [
     icon: 'calendar',
     title: 'Website Design for Event Planners | Roland Web Design',
     description:
-      'Websites for event planners, venues and hire companies: galleries that sell, date-aware enquiry forms and fast quoting. Free homepage design first.',
+      'Websites for event planners, venues and hire companies: galleries that sell, date-aware enquiry forms and fast quoting. Built before you pay, no deposit.',
     heading: 'Websites for',
     headingAccent: 'event planners.',
     intro:
@@ -470,7 +470,7 @@ export const industryPages: ServicePage[] = [
       { title: 'Built for Instagram traffic', text: 'Most event enquiries arrive from a phone, from a social link. The site is designed for that visitor first.' },
     ],
     process: [
-      { step: '01', title: 'Free homepage preview', text: 'Send me a few photographs from your best event and I will design your new homepage around them, free.' },
+      { step: '01', title: 'I build it first', text: 'Send me a few photographs from your best event and I will build your site around them, before you pay anything.' },
       { step: '02', title: 'Shape the packages', text: 'We work out how your offering is best presented, as packages, as hire items, or both.' },
       { step: '03', title: 'Build', text: 'Gallery, enquiry flow, pricing and the pages that answer the questions you are tired of answering.' },
       { step: '04', title: 'Launch', text: 'Live on your domain, ready for Google, and set up so you can add new event photos yourself.' },
@@ -512,7 +512,7 @@ export const industryPages: ServicePage[] = [
       { title: 'Transfers and extras priced openly', text: 'Airport transfers and add-ons stated rather than hidden, because the companies that hide them lose to the ones that do not.' },
     ],
     process: [
-      { step: '01', title: 'Free homepage preview', text: 'Tell me about your tours and I will design your new homepage for free, built around your best destination photography.' },
+      { step: '01', title: 'I build it first', text: 'Tell me about your tours and I will build your site around your best destination photography, before you pay anything.' },
       { step: '02', title: 'Structure the catalogue', text: 'How tours are grouped, what a traveller sees first, and how packages and transfers fit together.' },
       { step: '03', title: 'Build', text: 'Tours, itineraries, guides and the enquiry flow, tested on a phone throughout.' },
       { step: '04', title: 'Launch', text: 'Live, search-ready, with the guides set up to keep bringing traffic.' },
@@ -554,7 +554,7 @@ export const industryPages: ServicePage[] = [
       { title: 'A quote form with photo upload', text: 'For planned work. A picture of the problem saves two phone calls.' },
     ],
     process: [
-      { step: '01', title: 'Free homepage preview', text: 'Tell me what you do and where, and I will design your homepage free, built around getting the phone to ring.' },
+      { step: '01', title: 'I build it first', text: 'Tell me what you do and where, and I will build your site around getting the phone to ring, before you pay anything.' },
       { step: '02', title: 'Gather the proof', text: 'Your finished jobs, your reviews, your certifications. These do the convincing.' },
       { step: '03', title: 'Build', text: 'Services, areas, FAQs and the call and quote routes, tested on a phone first.' },
       { step: '04', title: 'Launch', text: 'Live, and set up on Google so people searching your area can find you.' },
@@ -596,7 +596,7 @@ export const industryPages: ServicePage[] = [
       { title: 'Separate sales from hire', text: 'If you sell equipment as well, it gets its own route so neither confuses the other.' },
     ],
     process: [
-      { step: '01', title: 'Free homepage preview', text: 'Send me your fleet list and a few job photographs, and I will design your homepage free.' },
+      { step: '01', title: 'I build it first', text: 'Send me your fleet list and a few job photographs, and I will build your site before you pay anything.' },
       { step: '02', title: 'Structure the fleet', text: 'How machines are grouped, what specifications matter, and how customers will search them.' },
       { step: '03', title: 'Build', text: 'Catalogue, galleries, quoting routes and any sales listings.' },
       { step: '04', title: 'Launch', text: 'Live and search-ready, with a page per machine type so each can be found on its own.' },
@@ -657,12 +657,12 @@ export const sectionPages: SectionPage[] = [
     slug: 'pricing',
     title: 'Website Prices South Africa | Roland Web Design',
     description:
-      'What a website costs: one-page sites from R3 500, business websites from R7 500, online stores from R15 000. Free homepage design first, fixed quote upfront.',
+      'What a website costs: one-page sites from R5 000, business websites from R7 500, online stores from R15 000. No deposit, fixed quote upfront.',
     eyebrow: 'Pricing',
     heading: 'What it costs,',
     headingAccent: 'before you ask.',
     intro:
-      'Most web designers make you enquire to find out what they charge. Here are the numbers. Every package starts with a free homepage design, so you see what you are buying before any money changes hands, and you get a fixed quote upfront rather than an open meter.',
+      'Most web designers make you enquire to find out what they charge. Here are the numbers. I build your website before you pay, so you see what you are buying before any money changes hands, and you get a fixed quote upfront rather than an open meter.',
   },
   {
     slug: 'work',
@@ -681,9 +681,9 @@ export const sectionPages: SectionPage[] = [
   },
   {
     slug: 'how-it-works',
-    title: 'How It Works | Free Homepage Preview First',
+    title: 'How It Works | I Build It Before You Pay',
     description:
-      'How a website project runs with me: a free homepage design first, then build, launch and ongoing support. See your new site before you spend a cent.',
+      'How a website project runs with me: I build it first, then launch and ongoing support. See your new site before you spend a cent.',
     eyebrow: 'Process',
     heading: 'How a project runs,',
     headingAccent: 'from first chat to live.',
@@ -716,23 +716,23 @@ export const sectionPages: SectionPage[] = [
     slug: 'faq',
     title: 'Website Design FAQ | Costs, Timing and Hosting',
     description:
-      'Common questions about website design: what it costs, how long it takes, who owns the domain and hosting, and how the free homepage preview works.',
+      'Common questions about website design: what it costs, how long it takes, who owns the domain and hosting, and how paying after you see it works.',
     eyebrow: 'FAQ',
     heading: 'The questions',
     headingAccent: 'I get asked most.',
     intro:
-      'Cost, timing, hosting, who owns what, and how the free preview actually works. If yours is not here, send me a WhatsApp and I will answer it properly.',
+      'Cost, timing, hosting, who owns what, and how paying only once you have seen it actually works. If yours is not here, send me a WhatsApp and I will answer it properly.',
   },
   {
     slug: 'contact',
-    title: 'Get a Free Homepage Preview | Contact Roland Web Design',
+    title: 'See Your Site Before You Pay | Contact Roland Web Design',
     description:
-      'Tell me about your business and I will design your new homepage for free, with no obligation. Email, WhatsApp or the form, whichever suits you.',
+      'Tell me about your business and I will build your website first, with no deposit. Email, WhatsApp or the form, whichever suits you.',
     eyebrow: 'Contact',
-    heading: 'Get your free preview.',
+    heading: 'See it before you pay.',
     headingAccent: 'See it before you pay.',
     intro:
-      'Tell me a little about your business and I will design your new homepage for free. If you love it, we build the rest together. If you do not, you have lost nothing and owe me nothing.',
+      'Tell me a little about your business and I will build your website first. If you are happy with it, you pay and we take it live. If you are not, you have lost nothing and owe me nothing.',
   },
 ]
 
@@ -804,7 +804,7 @@ export const caseStudies: CaseStudy[] = [
       { question: 'Do you build websites for car dealerships?', answer: 'Yes. Karam Motors in Fourways is a live example. A dealership site has specific work to do: list stock with proper photography and prices, answer the finance question, and take trade-in enquiries in a form that is actually useful to the dealer.' },
       { question: 'Can the site handle stock that changes every week?', answer: 'Yes. Cars come and go, so adding, editing and removing stock has to be quick and must not need a developer every time. That gets set up as part of the build.' },
       { question: 'Should a dealership show prices online?', answer: 'In almost every case, yes. Hiding the price to force an enquiry wins the handful of people who call and loses everyone who is comparing. A buyer who has seen the price and worked out the instalment is a far warmer lead than one who had to ask.' },
-      { question: 'What does a dealership website cost?', answer: 'It depends on how many cars you carry and whether you need finance tools and trade-in forms. You get a fixed quote upfront, and a free homepage design first so you can see it before deciding.' },
+      { question: 'What does a dealership website cost?', answer: 'It depends on how many cars you carry and whether you need finance tools and trade-in forms. You get a fixed quote upfront and no deposit, so you can see the whole site before deciding.' },
     ],
   },
   {

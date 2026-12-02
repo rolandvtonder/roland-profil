@@ -206,7 +206,7 @@ export default function CaseStudyView({ slug }: { slug: string }) {
 
       <CtaBand
         title="Want something like this?"
-        text="Tell me about your business and I'll design your new homepage for free, so you can see it before you spend anything."
+        text="Tell me about your business and I'll build your website first, so you can see it before you spend anything."
       />
     </PageShell>
   )

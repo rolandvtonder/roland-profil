@@ -186,7 +186,7 @@ export default function ServicePageView({ slug, kind = 'service' }: { slug: stri
 
       <CtaBand
         title="See it before you pay a cent."
-        text="Tell me about your business and I'll design your new homepage for free. If you love it, we build the rest together."
+        text="Tell me about your business and I'll build your website first. You only pay once you are happy with it."
       />
     </PageShell>
   )

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import PillLink from './PillLink'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { previewCta, processSteps } from '../content'
+import { mainCta, processSteps } from '../content'
 import { easeOutSoft, revealViewport } from '../lib/motion'
 
 /** `heading={false}` hides the section heading, for pages that supply their own. */
@@ -16,8 +16,8 @@ export default function HowItWorks({ heading = true }: { heading?: boolean } = {
       />
       <div className="relative">
         {heading && (
-          <SectionHeading id="process-title" index="02" label="How it works" title="How it works." subtitle="From free preview to live website.">
-            No big upfront payment and no guesswork. You see your new homepage first, then decide.
+          <SectionHeading id="process-title" index="02" label="How it works" title="How it works." subtitle="From first message to live website.">
+            No deposit and no guesswork. I build it, you see it, then you decide.
           </SectionHeading>
         )}
 
@@ -57,10 +57,10 @@ export default function HowItWorks({ heading = true }: { heading?: boolean } = {
         </ol>
 
         <Reveal className="mt-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
-          <PillLink href={previewCta.href} variant="primary" size="lg">
-            {previewCta.label}
+          <PillLink href={mainCta.href} variant="primary" size="lg">
+            {mainCta.label}
           </PillLink>
-          <p className="text-sm text-ink-subtle">No cost, no obligation. Just tell me about your business.</p>
+          <p className="text-sm text-ink-subtle">No deposit, nothing to sign. Just tell me about your business.</p>
         </Reveal>
       </div>
     </section>

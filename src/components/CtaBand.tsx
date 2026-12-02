@@ -1,6 +1,6 @@
 import { ArrowRightIcon, WhatsappLogoIcon } from '@phosphor-icons/react'
 import Reveal from './Reveal'
-import { previewCta, whatsappUrl } from '../content'
+import { mainCta, whatsappUrl } from '../content'
 
 /** The closing call to action every sub-page ends on. */
 export default function CtaBand({ title, text }: { title: string; text: string }) {
@@ -18,10 +18,10 @@ export default function CtaBand({ title, text }: { title: string; text: string }
         <p className="mx-auto mt-5 max-w-[52ch] text-[16px] leading-relaxed text-ink-muted">{text}</p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <a
-            href={previewCta.href}
+            href={mainCta.href}
             className="group/cta inline-flex cursor-pointer items-center gap-2.5 rounded-[12px] bg-accent-strong px-7 py-3.5 text-[15px] font-medium text-white no-underline shadow-[0_14px_36px_-12px_rgba(42,98,244,0.95)] transition-all duration-200 hover:bg-accent-hover active:scale-[0.98]"
           >
-            Get a free homepage preview
+            See your site before you pay
             <ArrowRightIcon size={17} aria-hidden="true" className="transition-transform duration-200 group-hover/cta:translate-x-0.5" />
           </a>
           <a

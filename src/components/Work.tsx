@@ -2,7 +2,7 @@ import { ArrowRightIcon } from '@phosphor-icons/react'
 import ProjectCard from './ProjectCard'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { previewCta, projects } from '../content'
+import { mainCta, projects } from '../content'
 
 type WorkProps = {
   /** 'preview' is the homepage cut: paying clients only, with a link to the full list. */
@@ -82,9 +82,9 @@ export default function Work({ variant = 'preview', heading = true }: WorkProps)
       )}
 
       <Reveal className="mt-20 flex flex-col items-start justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
-        <p className="text-[17px] text-ink-muted">Want to see what your business could look like? The first design is on me.</p>
-        <a href={previewCta.href} className="group/link inline-flex shrink-0 items-center gap-2 py-2 text-[15px] text-ink no-underline">
-          {previewCta.label}
+        <p className="text-[17px] text-ink-muted">Want to see what your business could look like? I build it first, you pay after.</p>
+        <a href={mainCta.href} className="group/link inline-flex shrink-0 items-center gap-2 py-2 text-[15px] text-ink no-underline">
+          {mainCta.label}
           <ArrowRightIcon size={16} aria-hidden="true" className="text-accent-soft transition-transform duration-200 group-hover/link:translate-x-1" />
         </a>
       </Reveal>

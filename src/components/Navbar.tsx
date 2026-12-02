@@ -3,7 +3,7 @@ import { ListIcon, WhatsappLogoIcon, XIcon } from '@phosphor-icons/react'
 import { useEffect, useRef } from 'react'
 import LogoMark from './LogoMark'
 import PillLink from './PillLink'
-import { navLinks, previewCta, site, whatsappUrl } from '../content'
+import { navLinks, mainCta, site, whatsappUrl } from '../content'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { useScrolled } from '../hooks/useScrolled'
 import { easeOutSoft } from '../lib/motion'
@@ -131,10 +131,10 @@ export default function Navbar({ menuOpen, onMenuOpenChange }: NavbarProps) {
           {/* Right */}
           <div className="hidden items-center lg:flex">
             <a
-              href={previewCta.href}
+              href={mainCta.href}
               className="cursor-pointer rounded-[10px] bg-accent-strong px-6 py-2.5 text-[15px] font-medium whitespace-nowrap text-white no-underline shadow-[0_10px_28px_-12px_rgba(42,98,244,0.9)] transition-all duration-200 hover:bg-accent-hover active:scale-[0.98]"
             >
-              {previewCta.label}
+              {mainCta.label}
             </a>
           </div>
 
@@ -201,8 +201,8 @@ export default function Navbar({ menuOpen, onMenuOpenChange }: NavbarProps) {
                 {site.availability}
               </span>
               <div className="flex flex-col gap-3">
-                <PillLink href={previewCta.href} variant="primary" size="lg" onClick={() => onMenuOpenChange(false)} className="w-full">
-                  {previewCta.label}
+                <PillLink href={mainCta.href} variant="primary" size="lg" onClick={() => onMenuOpenChange(false)} className="w-full">
+                  {mainCta.label}
                 </PillLink>
                 <PillLink href={whatsappUrl} size="lg" external className="w-full">
                   <WhatsappLogoIcon size={18} aria-hidden="true" />

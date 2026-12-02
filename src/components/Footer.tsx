@@ -1,7 +1,7 @@
 import { ArrowUpIcon } from '@phosphor-icons/react'
 import LogoMark from './LogoMark'
 import PillLink from './PillLink'
-import { navLinks, previewCta, services, site, socials, whatsappUrl } from '../content'
+import { navLinks, mainCta, services, site, socials, whatsappUrl } from '../content'
 import { homeHref, isHomepage } from '../lib/home'
 import { industryPages } from '../pages'
 
@@ -27,10 +27,10 @@ export default function Footer() {
             <span className="font-display text-2xl font-extrabold tracking-[-0.02em] text-white">{site.name}</span>
           </a>
           <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-ink-muted">
-            Websites that bring growing businesses more calls and enquiries. Start with a free homepage preview.
+            Websites that bring growing businesses more calls and enquiries. Built before you pay, with no deposit.
           </p>
-          <PillLink href={previewCta.href} className="mt-8">
-            {previewCta.label}
+          <PillLink href={mainCta.href} className="mt-8">
+            {mainCta.label}
           </PillLink>
         </div>
 

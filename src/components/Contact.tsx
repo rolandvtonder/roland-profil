@@ -130,7 +130,7 @@ export default function Contact({ heading = true }: { heading?: boolean } = {}) 
     }
 
     const v = Object.fromEntries(Object.entries(values).map(([k, val]) => [k, val.trim()])) as Values
-    const subject = `Free preview request from ${v.business}`
+    const subject = `Website enquiry from ${v.business}`
 
     // No form service configured yet: hand the message to the visitor's email app
     if (!site.web3formsKey) {
@@ -195,8 +195,8 @@ export default function Contact({ heading = true }: { heading?: boolean } = {}) 
       <div className="relative grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         <div>
           {heading && (
-            <SectionHeading layout="stack" id="contact-title" index="06" label="Contact" title="Get your free preview." subtitle="See your new site before you pay.">
-              Tell me a little about your business and I’ll design your new homepage for free, with no obligation. If you love it, we’ll build the rest together.
+            <SectionHeading layout="stack" id="contact-title" index="06" label="Contact" title="See it before you pay." subtitle="No deposit, no upfront costs.">
+              Tell me a little about your business and I’ll build your website first, with no deposit and nothing to sign. You see the whole thing, then you decide.
             </SectionHeading>
           )}
 
@@ -270,7 +270,7 @@ export default function Contact({ heading = true }: { heading?: boolean } = {}) 
                   </h3>
                   <p className="mt-3 max-w-[46ch] text-[17px] leading-relaxed text-ink-muted">
                     {status === 'sent' ? (
-                      <>Your request is in. I’ll start on your homepage preview and be in touch soon.</>
+                      <>Your request is in. I’ll start on your website and be in touch soon.</>
                     ) : (
                       <>
                         Your email app should now be open with your request ready. Just press send. If nothing opened, email me at{' '}
@@ -307,7 +307,7 @@ export default function Contact({ heading = true }: { heading?: boolean } = {}) 
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 id="contact-form-title" className="font-display text-2xl text-ink" style={{ fontWeight: 600, letterSpacing: '-0.01em' }}>
-                      Request your free preview
+                      Start with no deposit
                     </h3>
                     <p className="text-xs text-ink-subtle">
                       <span aria-hidden="true" className="text-accent-soft">
@@ -365,7 +365,7 @@ export default function Contact({ heading = true }: { heading?: boolean } = {}) 
                   )}
 
                   <div className="flex flex-col-reverse items-start gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-xs leading-relaxed text-ink-subtle">Free and no obligation. I’ll only use your details to reply to you.</p>
+                    <p className="text-xs leading-relaxed text-ink-subtle">No deposit, no obligation. I’ll only use your details to reply to you.</p>
                     <button
                       type="submit"
                       disabled={status === 'sending'}

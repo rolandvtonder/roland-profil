@@ -3,7 +3,7 @@ import { ArrowRightIcon } from '@phosphor-icons/react'
 import PillLink from './PillLink'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
-import { previewCta, services } from '../content'
+import { mainCta, services } from '../content'
 import { industryPages } from '../pages'
 import { easeOutSoft, revealViewport } from '../lib/motion'
 
@@ -24,7 +24,7 @@ export default function Services({ heading = true }: { heading?: boolean } = {})
             </SectionHeading>
           )}
           <Reveal delay={0.15} className="mt-10">
-            <PillLink href={previewCta.href}>{previewCta.label}</PillLink>
+            <PillLink href={mainCta.href}>{mainCta.label}</PillLink>
           </Reveal>
         </div>
 

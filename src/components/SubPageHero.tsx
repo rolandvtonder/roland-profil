@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowRightIcon, CaretRightIcon } from '@phosphor-icons/react'
 import type { Icon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
-import { previewCta } from '../content'
+import { mainCta } from '../content'
 
 type Crumb = { label: string; href?: string }
 
@@ -106,10 +106,10 @@ export default function SubPageHero({ crumbs, icon: HeroIcon, eyebrow, heading, 
           className="mt-9 flex flex-wrap items-center gap-6"
         >
           <a
-            href={previewCta.href}
+            href={mainCta.href}
             className="group/cta inline-flex cursor-pointer items-center gap-2.5 rounded-[12px] bg-accent-strong px-7 py-3.5 text-[15px] font-medium text-white no-underline shadow-[0_14px_36px_-12px_rgba(42,98,244,0.95)] transition-all duration-200 hover:bg-accent-hover active:scale-[0.98] sm:text-base"
           >
-            Get a free homepage preview
+            See your site before you pay
             <ArrowRightIcon size={17} aria-hidden="true" className="transition-transform duration-200 group-hover/cta:translate-x-0.5" />
           </a>
           {secondaryCta && (

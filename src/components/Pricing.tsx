@@ -20,7 +20,7 @@ export default function Pricing({ heading = true }: { heading?: boolean } = {}) 
       <div className="relative">
         {heading && (
           <SectionHeading id="pricing-title" index="04" label="Pricing" title="What it costs." subtitle="Published, not hidden behind a form.">
-            Every package starts with a free homepage design, so you see your new site before you pay anything.
+            I build your website before you pay anything, so you see exactly what you are getting first.
           </SectionHeading>
         )}
 
