@@ -1,79 +1,127 @@
 # Campaign build sheet
 
-Everything needed to build the first campaign in Ads Manager. Creatives are in
-`social-posts/ads/`, rebuilt with `node scripts/make-ad-creative.mjs`.
+Ads Manager build for the first paid campaign. Creatives live in
+`social-posts/ads/`, rebuilt with `node scripts/make-ad-video.mjs` and
+`node scripts/make-ad-creative.mjs`.
 
-## Ads Manager, not Boost
+Rewritten 2026-12-02, after the boost flow was built and abandoned in favour
+of Ads Manager. Everything below reflects what was actually settled in that
+flow, not the earlier plan.
 
-**Use Ads Manager.** Not because it costs more — it doesn't, a rand buys the
-same delivery either way — but because of what it optimises for and how much
-control you get.
+## Why Ads Manager over Boost
+
+A rand buys the same delivery either way. The difference is control:
 
 | | Boost | Ads Manager |
 |---|---|---|
-| Targeting | age, gender, location, broad interests | the above, plus custom audiences, lookalikes, exclusions |
-| Placements | chosen for you | you pick, and can drop the junk ones |
-| Objective | limited goals, availability varies by region | full set, including **Messages** |
-| A/B testing | not really | two ad sets, same budget, clean comparison |
+| Placements | chosen for you, **Audience Network included** | you pick, and can drop the junk |
+| Breakdowns | reach and engagement | by age, region, placement, hour |
+| Structure | one ad, one audience | ad sets you can compare side by side |
+| Targeting | location, age, gender, broad interests | the above plus custom audiences and exclusions |
 
-The Boost button exists to be easy, and it optimises for whatever is cheapest
-to deliver — which is usually engagement. You don't want cheap engagement. You
-want a dealership owner in a WhatsApp chat.
-
-One claim worth verifying yourself before you rely on it: several guides state
-that a true Messages-objective ad qualifies for WhatsApp's 72-hour free
-entry-point conversation window while a boosted post with a WhatsApp button
-does not. That comes from agency blogs rather than Meta's own documentation,
-so check current pricing before treating it as a reason on its own.
+Audience Network is the main reason. It serves into third-party apps and
+games, where a share of a small budget buys accidental taps from people who
+were not looking at anything. On R300 that is perhaps R50--80 that never had a
+chance of becoming a conversation.
 
 ---
 
-## Campaign settings
+## Which ad account
+
+Two exist:
 
 ```
-Objective:        Engagement  →  Messaging apps  →  WhatsApp
-                  (Meta also labels this "Messages" in some accounts)
-Conversion loc:   WhatsApp
-Ad account:       Roland Web Design (1708988760587028)
-Page:             Roland Web Design
+Roland Web Design     1708988760587028   <- use this one
+Roland Van Tonder     1959459974402499   (personal, what the Boost flow defaulted to)
 ```
 
-### Ad set
+Use the **Roland Web Design** account. The Page, the pixel (3215680471959616)
+and the ad account then all sit in the same business portfolio, which matters
+the first time a website campaign needs to read pixel events. It needs its own
+payment method before it can spend.
+
+---
+
+## Campaign
 
 ```
-Budget:     R50/day, 5 days  (R250 total, split across two ads)
-Schedule:   start Monday, run to Friday — business owners decide on weekdays
-Location:   Gauteng
-            (add Cape Town + Durban only once Gauteng produces replies)
-Age:        28–60
+Buying type:      Auction
+Objective:        Engagement
+Campaign budget:  off  (set the budget at ad set level -- there is only one)
+A/B test:         off
+Special category: None
+```
+
+Engagement rather than Leads. Both can send people to WhatsApp, but Engagement
+optimises for conversations started and is the cheaper, conventional choice for
+a cold account with no conversion history.
+
+## Ad set
+
+```
+Conversion location:  Messaging apps  ->  WhatsApp
+WhatsApp number:      +27 64 070 3335
+Performance goal:     Maximise number of conversations
+
+Budget:     R60/day
+Schedule:   Wed 2 Dec -- Sun 6 Dec 2026  (5 days, R300 total)
+            Set an END DATE. "Run continuously" bills until you remember.
+
+Locations:  Alberton  + 25 mi
+            Midrand   + 25 mi
+            "People living in or recently in this location"
+Age:        27 -- 65+
 Gender:     All
-Detailed targeting:   leave EMPTY
-Advantage+ audience:  ON
-Placements: Advantage+ (automatic)
+Languages:  leave blank
+Detailed targeting:  EMPTY
+Advantage+ audience / detailed targeting expansion:  OFF
 ```
 
-**Leave the interest targeting empty.** At R50/day, narrow targeting starves
-the algorithm — it has too few people to learn from and your cost per result
-climbs. Broad plus good creative beats narrow plus weak creative at small
-budgets, and your creative is now the strong part.
+**Two circles, not five.** Alberton +25 mi already contains Germiston,
+Boksburg, Bedfordview, Benoni, Kempton Park, Sandton, Soweto and the Joburg
+CBD. Midrand picks up the north. Adding those cities by name only overlaps.
 
-### Pre-filled first message
+**Turn off any "reach more people likely to respond" / location optimisation
+toggle.** It shows the ad to people merely *interested in* those cities,
+anywhere in the country, which silently undoes the geography.
 
-Meta lets you set the message that's already typed when the chat opens. **Do
-not leave it blank** — an empty chat box makes people freeze and close it.
+**Leave interests empty.** At R60/day narrow targeting starves the algorithm.
+Broad plus strong creative beats narrow plus weak creative at small budgets.
+
+### Placements -- the reason for using Ads Manager at all
 
 ```
-Hi Roland, I saw your ad. Can you take a look at my website?
+Manual placements:
+  [x] Facebook Feed
+  [x] Instagram Feed
+  [ ] everything else -- and specifically NOT Audience Network
 ```
 
-It hands you something to react to. Reply with a real observation about their
-site within a few minutes and you're past the pitch before it starts.
+The creative is 4:5, built for feeds. Stories and Reels need the 9:16 assets,
+which is a separate ad.
+
+### Schedule note
+
+Do **not** restrict to business hours. Small business owners look at websites
+at 9pm and on Sundays, not at 11am. The WhatsApp greeting answers instantly
+whatever the hour.
 
 ---
 
-## Ad 1 — Bakkie
+## Ad
 
-**Creative:** `ads/hook-bakkie-portrait.png`
+```
+Identity:    Roland Web Design Page + @rolandwebdesign.za
+Ad setup:    Use existing post  ->  the bakkie post of 2 Dec 2026
+Call to action:  Send WhatsApp Message
+```
+
+Using the existing post keeps whatever likes, comments and shares it earns.
+Social proof accumulates on the post, not on the campaign, so every later
+campaign should point at the same post rather than re-uploading the image.
+
+**Creative (if rebuilding rather than using the post):**
+`social-posts/ads/package-bakkie-still.png`
 
 **Primary text**
 
@@ -82,72 +130,84 @@ You wouldn't buy a bakkie without driving it. You wouldn't sign a lease on a sho
 
 So why does every web designer want a deposit before you've seen a single thing?
 
-I do it the other way round. Tell me about your business and I'll design your new homepage first — properly, not a template with your logo dropped on it. You look at it. If you love it, we build the rest together. If you don't, you've lost nothing and you owe me nothing.
+I do it the other way round. Tell me about your business and I'll build your website first - properly, not a template with your logo dropped on it. You see the whole thing, then you decide.
 
-R3 500 for a one-page site, R7 500 for a business website. Those are the real numbers, not a "starting from".
-
-Five live client sites, 5.0 on Google, and you deal with me directly the whole way through.
-
-WhatsApp me and send your current site if you have one.
-```
-
-**Headline:** `See your new homepage before you pay`
-**Description:** `Free homepage design · Alberton, working anywhere`
-
----
-
-## Ad 2 — Filter
-
-Run this one against the bakkie. They're opposites — one invites, one repels —
-so you learn something real rather than comparing two shades of the same ad.
-
-**Creative:** `ads/hook-filter-portrait.png`
-
-**Primary text**
-
-```
-If your website is working, don't message me. Genuinely — if it brings you enquiries and you're happy with it, you don't need me and I won't pretend otherwise.
-
-This is for the other kind. The site a cousin built in 2019. The one that looks broken on a phone. The one you'd rather describe than send.
-
-I'll design your new homepage first, for free, so you see exactly what you'd be paying for before any money moves. If you don't like it, we shake hands and that's that.
+Websites from R5 000, with a fixed quote upfront. No open meter, no surprises.
 
 Five live client sites, 5.0 on Google, and you deal with me directly from the first message to launch day.
 
-WhatsApp me and send the link.
+WhatsApp 064 070 3335 and send me your current site if you have one.
 ```
 
-**Headline:** `Embarrassed to send your website link?`
-**Description:** `I'll design your new homepage free`
+**Headline:** `I build your website before you pay`
+**Description:** `No deposit - Alberton, working anywhere`
+
+### Message template
+
+**Greeting** (what Roland's side opens with):
+
+```
+Thanks for getting in touch. Tell me what your business does, and send me your current website if you have one - I'll come back with what I'd build and a fixed price.
+```
+
+**Pre-filled message** (already typed in the customer's box):
+
+```
+Hi Roland, I saw your ad. I'd like a website for my business.
+```
+
+Fixed wording on purpose. A WhatsApp campaign bypasses the pixel entirely, so
+this line is the only attribution there is -- every lead that opens with it came
+from paid.
 
 ---
 
-## Held back
+## Round two
 
-**Apology hook** (`ads/hook-apology-portrait.png`) — strong, but it overlaps
-with Filter. Run it next round against whichever of the two wins.
+Only after this one has run.
 
-**Price creative** (`ads/price-portrait.png`) — better suited to a website
-campaign than a WhatsApp one, because the prices do the qualifying before the
-click rather than in the chat.
+```
+Ad set A:  package-bakkie  - Karam Motors - Alberton + Midrand
+Ad set B:  phone-bakkie    - Bokkoms      - Cape Town + Durban
+```
+
+Same budget each, same campaign, directly comparable. B exists to answer one
+question: does the local angle matter at all, or does the work travel? Bokkoms
+in Paternoster is already proof it can.
+
+Held back for later rounds: the apology hook (overlaps Filter), the filter hook
+(opposite of bakkie -- one invites, one repels, which makes it a real test
+rather than two shades of the same ad), and the price creative (better suited
+to a website campaign, where the price qualifies before the click).
 
 ---
 
 ## What to judge it on
 
-**Replies. Not reach, not clicks, not cost per click.**
+**WhatsApp conversations. Nothing else.**
 
-A WhatsApp campaign bypasses the pixel — Events Manager will not see these
-conversations, so the measurement is your own phone.
+Reach, likes and "engagements" are not the product. Events Manager will show
+nothing useful either -- there is no website click in a WhatsApp ad.
 
-After five days and R250, write down:
+After five days and R300, write down:
 
 - How many chats opened
 - How many were real businesses rather than time-wasters
 - How many sent a website link
-- How many are still talking to you a week later
+- How many are still talking a week later
 
-One real conversation with a dealership owner is worth more than 20,000 reach.
-If R250 produces two serious conversations, that is a channel worth funding. If
-it produces none, the creative or the audience is wrong — and you'll know which
-by whether people opened chats at all.
+Two serious conversations makes this a channel worth funding. Zero chats opened
+means the creative or the audience is wrong. Chats that open and die means the
+creative is fine and the follow-up is the problem.
+
+---
+
+## Still unresolved
+
+**The site says R3 500, the ads say R5 000.** `src/content.ts`, `/pricing/`,
+the FAQ and every CTA still carry the old number. Anyone who clicks through
+from an ad finds the lower price and can quote it back. One value in
+`content.ts` fixes all of it.
+
+**The site says "free homepage preview", the ads say "I build your website
+before you pay".** Same problem, more words to change.
