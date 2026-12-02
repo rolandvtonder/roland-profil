@@ -508,7 +508,7 @@ export type CareTier = {
 export const carePlans: CareTier[] = [
   {
     name: 'Essentials',
-    price: 450,
+    price: 650,
     tagline: 'Keeps the site up, safe and backed up.',
     includes: [
       'Hosting and domain renewal handled',
