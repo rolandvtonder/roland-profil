@@ -202,12 +202,36 @@ creative is fine and the follow-up is the problem.
 
 ---
 
-## Still unresolved
+## Run log
 
-**The site says R3 500, the ads say R5 000.** `src/content.ts`, `/pricing/`,
-the FAQ and every CTA still carry the old number. Anyone who clicks through
-from an ad finds the lower price and can quote it back. One value in
-`content.ts` fixes all of it.
+### Day 1 — Tue 2 Dec 2026, live from 10:00
 
-**The site says "free homepage preview", the ads say "I build your website
-before you pay".** Same problem, more words to change.
+Three WhatsApp enquiries by 07:00 Wednesday. Two seen:
+
+| | Time | Account | Typed anything? |
+|---|---|---|---|
+| Enquiry 1 | 23:05 | Business, "Other business" | No |
+| Enquiry 2 | 01:40 | Business, joined in last month | No |
+
+**Every one sent the pre-filled message and nothing else.** That is the text we
+wrote, already in their box — a single tap. Zero signal about intent either way.
+
+**Delivery is landing late at night** (23:05, 01:40). Expected at R90/day: Meta
+buys the cheapest inventory it can find and late-night scrollers are cheap.
+Not a reason to edit the campaign mid-flight.
+
+Replies handled from `WHATSAPP-REPLIES.md`. Score each day as:
+messages → answered the 3 questions → quoted → paid.
+
+---
+
+## Resolved
+
+**Price and offer mismatch — fixed 2 Dec.** The site said R3 500 and "free
+homepage preview" while the ad said R5 000 and "I build it before you pay."
+50 replacements across 11 files; site and ad now say the same thing. Essentials
+care plan also went R450 → R650 the same day.
+
+Careful: `adsSetup` and `adsPlans[0].price` in `content.ts` are both 3 500 and
+are the **ads-management fee**, not the website price. They only looked like
+the old number by coincidence. Leave them alone.
