@@ -765,6 +765,47 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: 'architect-website',
+    project: 'Roon Architects',
+    status: 'client',
+    title: 'Architect Website Design Case Study | Roon Architects, Paternoster',
+    description:
+      'How I designed and built roonargitektearchitects.com for an architect with fifty-one years of work behind him: a bilingual project archive, an awards timeline, and a 45 000-seat stadium among the houses.',
+    heading: 'Fifty-one years of buildings,',
+    headingAccent: 'finally in one place.',
+    intro:
+      'Alvin Roon graduated in architecture in 1975 and has not stopped since. Pretoria first, then Paternoster on the West Coast from 2007. In between: family homes and holiday houses, a retirement village, research laboratories, a museum, a brewery, and the 45 000-seat Royal Bafokeng Stadium that went on to host the 2010 World Cup. All of it under four different practice names, and almost none of it findable. He had a website. It was years behind the work it was meant to show.',
+    client: [
+      { label: 'Client', value: 'Roon Argitekte / Roon Architects' },
+      { label: 'Industry', value: 'Architecture' },
+      { label: 'Based', value: 'Bek Bay, Paternoster, West Coast' },
+      { label: 'Scope', value: 'Design, build, copywriting, photo work, SEO, launch' },
+    ],
+    brief:
+      'An architect\'s website has a harder job than most. It has to win the next house while standing as the record of a career, and for Alvin those are the same argument: the reason to trust him with a cottage in Paternoster is the fifty years and the stadium behind it. The old site did neither. The work existed, in good order, in his own files. It simply was not anywhere a prospective client would ever look.',
+    built: [
+      { title: 'An archive in three parts', text: 'Twenty-one buildings sorted into houses and villages, sports and leisure, and commerce and institutions, each carrying its own date range and the towns the work stands in. Fifty years is unreadable as a list and obvious as three.' },
+      { title: 'English and Afrikaans together', text: 'Alvin asked for Afrikaans and he was right to. Project titles and headings run in Afrikaans, the explanation in English, on the same page \u2014 so a Weskus client reads it in their own language without shutting anybody else out.' },
+      { title: 'An awards timeline', text: 'Three awards across ten years, one of them an international IAKS award from Germany, set against the four names the practice has traded under since 1980. Credentials in a sidebar are decoration. In sequence they read as a career.' },
+      { title: 'The six stages, stated plainly', text: 'Inception to completion, with the part that actually matters said out loud: at a one-person practice the architect who hears your brief is the one who draws it, submits it and stands on site with your builder.' },
+      { title: 'WhatsApp straight to the architect', text: 'No form, no office, no gatekeeper. The button on every page opens a message to Alvin himself, which for a practice of one is the honest answer and the fast one.' },
+    ],
+    decisions: [
+      { title: 'Open on a veranda, not on the stadium', text: 'Royal Bafokeng is the credential, but most enquiries are houses. The homepage opens on a Paternoster veranda looking out at the Atlantic, and the stadium arrives a scroll later, where it works as proof rather than as a boast.' },
+      { title: 'Two languages at once, not a toggle', text: 'A language switch makes a visitor pick a side before they have read a word. Running Afrikaans and English on the same page is how people on the West Coast actually talk, and it costs nothing to the reader who only has one of them.' },
+      { title: 'Date everything', text: 'Every project carries its year and its town. In a fifty-year archive an undated photo is just a photo. Dated, it is evidence of a practice that never stopped working.' },
+      { title: 'Static pages on a global network', text: 'Twenty-one project pages of heavy photography, built as static files and served from Cloudflare. It opens fast wherever it is opened from, and it costs a one-person practice almost nothing to keep running.' },
+    ],
+    outcome:
+      'Roon Argitekte now has a site that carries fifty-one years in a form a client can take in: a dated archive doing the convincing, three awards reading as a career rather than a list, and a WhatsApp button that reaches the architect himself.',
+    faqs: [
+      { question: 'Do you build websites for architects?', answer: 'Yes. An architecture practice has a particular problem \u2014 the work is the entire sales argument, but it is usually decades of it, scattered across old files and hard drives. The job is organising it so somebody can see a career in under a minute. Roon Architects is a working example.' },
+      { question: 'Can you build a website in Afrikaans?', answer: 'Yes, and in both languages at once where that suits your clients. Roon Architects runs Afrikaans headings and project titles alongside English explanation on the same page, rather than making a visitor choose a language before they have seen anything.' },
+      { question: 'What if my project photos are not organised?', answer: 'Then sorting them becomes part of the job. Alvin handed over a well-kept archive with dates already attached, and that made this project faster \u2014 but where that does not exist, dating, sorting and optimising the work is normal scope. You do not need it tidy before you call.' },
+      { question: 'How long does a site like this take?', answer: 'A site of this size \u2014 twenty-one project pages, two languages and a full photo archive \u2014 runs a few weeks from the first meeting to launch, depending mostly on how quickly the material comes together.' },
+    ],
+  },
+  {
     slug: 'car-dealership-website',
     project: 'Karam Motors',
     status: 'client',

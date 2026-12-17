@@ -174,6 +174,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: 'Roon Architects',
+    caseStudy: 'architect-website',
     category: 'Architecture practice · Paternoster',
     status: 'client',
     description:
