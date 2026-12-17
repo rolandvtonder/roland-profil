@@ -173,6 +173,17 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: 'Roon Architects',
+    category: 'Architecture practice · Paternoster',
+    status: 'client',
+    description:
+      'A bilingual portfolio for an architect in his fifty-first year of practice: twenty-one buildings across houses, sport and institutions — from a cottage on the Paternoster rocks to the 45 000-seat Royal Bafokeng Stadium — with a project archive, an awards timeline and WhatsApp straight to Alvin.',
+    highlights: ['Project archive', 'English & Afrikaans', 'Awards timeline', 'WhatsApp enquiries'],
+    url: 'https://www.roonargitektearchitects.com/',
+    image: '/work/roon-architects.webp',
+    featured: true,
+  },
+  {
     title: 'Karam Motors',
     caseStudy: 'car-dealership-website',
     category: 'Car dealership · Fourways',
